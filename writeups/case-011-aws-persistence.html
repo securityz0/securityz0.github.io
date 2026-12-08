@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS PerSEStence: Compromised IAM User, SES Abuse and Admin Backdoor</title>
+<meta name="description" content="CloudTrail analysis of a compromised IAM user: SES recon and enablement, a backdoor admin user, access key deletion and attempts to blind logging.">
+<style>
+  :root{
+    --bg:#05070d; --panel:#0b0f1a; --panel-2:#0e1420; --border:#1c2536; --border-bright:#2b3a52;
+    --blue:#3b82f6; --blue-bright:#7cb2ff; --text:#e6ecf5; --muted:#65728a; --muted-2:#8a97ad;
+    --mono: 'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--text); font-family:var(--mono); line-height:1.7; overflow-x:hidden;}
+  body::before{
+    content:""; position:fixed; inset:0;
+    background-image:
+      linear-gradient(rgba(59,130,246,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.05) 1px, transparent 1px);
+    background-size:42px 42px; pointer-events:none; z-index:0;
+    mask-image:radial-gradient(ellipse 90% 60% at 50% 0%, black 40%, transparent 90%);
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{position:relative; z-index:1; max-width:880px; margin:0 auto; padding:70px 6vw 120px;}
+  .back{display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--muted-2); margin-bottom:44px; transition:color .2s;}
+  .back:hover{color:var(--blue-bright);}
+  .case-tag{font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:var(--blue-bright); border:1px solid var(--blue); display:inline-block; padding:4px 10px; margin-bottom:20px;}
+  h1{font-size:clamp(24px,4vw,38px); line-height:1.25; margin-bottom:22px; text-transform:uppercase; letter-spacing:-.01em;}
+  .meta-row{display:flex; flex-wrap:wrap; gap:28px; margin-bottom:50px; padding-bottom:26px; border-bottom:1px solid var(--border);}
+  .meta-item .k{font-size:10.5px; text-transform:uppercase; letter-spacing:.12em; color:var(--muted);}
+  .meta-item .v{font-size:13.5px; color:var(--text); margin-top:4px;}
+  .status-dot{display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--blue-bright); margin-right:6px; box-shadow:0 0 8px var(--blue-bright);}
+  .mitre-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:5px;}
+  .mitre-chip{font-size:11px; font-family:var(--mono); color:var(--blue-bright); border:1px solid var(--border-bright); padding:2px 7px;}
+  .exec-summary{background:var(--panel); border:1px solid var(--border); border-left:2px solid var(--blue); padding:20px 22px; margin-bottom:46px; font-size:13.5px; color:var(--muted-2);}
+  .exec-summary .k{font-size:10.5px; text-transform:uppercase; letter-spacing:.14em; color:var(--blue-bright); margin-bottom:10px; display:block;}
+  .toc{border:1px solid var(--border); background:var(--panel); padding:18px 22px; margin-bottom:46px;}
+  .toc .k{font-size:10.5px; text-transform:uppercase; letter-spacing:.14em; color:var(--muted); margin-bottom:12px; display:block;}
+  .toc ol{list-style:none; counter-reset:toc; display:flex; flex-direction:column; gap:7px;}
+  .toc li{counter-increment:toc; font-size:13px;}
+  .toc li::before{content:counter(toc, decimal-leading-zero) "  "; color:var(--muted); font-size:11px;}
+  .toc a{color:var(--muted-2); transition:color .2s;}
+  .toc a:hover{color:var(--blue-bright);}
+  h2{font-size:12px; text-transform:uppercase; letter-spacing:.16em; color:var(--blue-bright); margin:52px 0 20px; display:flex; align-items:center; gap:10px;}
+  h2::before{content:"//"; color:var(--muted);}
+  p{color:var(--muted-2); font-size:14.5px; margin-bottom:14px;}
+  .callout{border-left:2px solid var(--blue); background:var(--panel); padding:14px 18px; font-size:13px; color:var(--muted-2); margin:18px 0;}
+  .callout.warn{border-left-color:#fbbf24;}
+  .callout.warn .k{color:#fbbf24; font-size:10.5px; text-transform:uppercase; letter-spacing:.12em; display:block; margin-bottom:8px;}
+  table{width:100%; border-collapse:collapse; margin:10px 0 6px; font-size:12.5px;}
+  th{text-align:left; font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); padding:10px 12px; border-bottom:1px solid var(--border-bright); background:var(--panel-2);}
+  td{padding:11px 12px; border-bottom:1px solid var(--border); color:var(--muted-2); vertical-align:top;}
+  td.mono, .mono{font-family:var(--mono); color:var(--blue-bright); font-size:12px; overflow-wrap:anywhere;}
+  .table-wrap{overflow-x:auto; border:1px solid var(--border); background:var(--panel);}
+  .findings{list-style:none;}
+  .findings li{position:relative; padding-left:26px; margin-bottom:12px; font-size:13.5px; color:var(--text);}
+  .findings li::before{content:"✓"; position:absolute; left:0; color:var(--blue-bright); font-size:12px;}
+  .findings li.flag::before{content:"⚠"; color:#fbbf24;}
+  .chain{display:flex; flex-direction:column; border:1px solid var(--border); background:var(--panel);}
+  .chain-step{display:grid; grid-template-columns:170px 1fr; gap:18px; padding:16px 20px; border-bottom:1px solid var(--border);}
+  .chain-step:last-child{border-bottom:none;}
+  .chain-step .stage{color:var(--blue-bright); font-size:12.5px; text-transform:uppercase; letter-spacing:.06em; font-weight:700;}
+  .chain-step .desc{font-size:13px; color:var(--muted-2);}
+  .notes-list{display:flex; flex-direction:column; gap:0;}
+  .note-line{border-left:2px solid var(--border-bright); padding:10px 16px; font-size:13px; color:var(--muted-2); margin-bottom:2px;}
+  .note-line::before{content:"> "; color:var(--blue);}
+  footer{border-top:1px solid var(--border); margin-top:70px; padding-top:26px; font-size:11px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+  @media (max-width:600px){
+    .chain-step{grid-template-columns:1fr; gap:6px;}
+    table, thead, tbody, th, td, tr{display:block;}
+    thead{display:none;}
+    td{border-bottom:none; padding:6px 0;}
+    tr{padding:12px; border-bottom:1px solid var(--border);}
+    td::before{content:attr(data-label); display:block; font-size:10px; text-transform:uppercase; color:var(--muted); margin-bottom:3px;}
+  }
+
+  figure{margin:18px 0 28px;}
+  figure a{display:block; width:fit-content; max-width:100%; border:1px solid var(--border); background:var(--panel); padding:8px; transition:border-color .2s;}
+  figure a:hover{border-color:var(--blue);}
+  figure img{display:block; max-width:100%; height:auto;}
+  figcaption{font-size:12px; color:var(--muted); margin-top:10px; max-width:760px;}
+  figcaption b{color:var(--blue-bright); font-weight:700; margin-right:4px;}
+  ol.steps{list-style:none; counter-reset:s; margin:8px 0 18px;}
+  ol.steps li{counter-increment:s; position:relative; padding-left:38px; margin-bottom:14px; font-size:13.5px; color:var(--muted-2);}
+  ol.steps li::before{content:counter(s); position:absolute; left:0; top:1px; color:var(--blue-bright); border:1px solid var(--border-bright); width:24px; height:24px; text-align:center; font-size:11px; line-height:22px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="../index.html#case-studies">&larr; back to portfolio</a>
+
+  <div class="case-tag">Cloud</div>
+  <h1>AWS PerSEStence: Compromised IAM User, SES Abuse and Admin Backdoor</h1>
+
+  <div class="meta-row">
+    <div class="meta-item"><div class="k">Category</div><div class="v">Cloud</div></div>
+    <div class="meta-item"><div class="k">Status</div><div class="v"><span class="status-dot"></span>Complete</div></div>
+    <div class="meta-item"><div class="k">Account</div><div class="v">670756667180 (us-east-1)</div></div>
+    <div class="meta-item"><div class="k">Method</div><div class="v">CloudTrail log analysis</div></div>
+  </div>
+
+  <div class="meta-row" style="border-bottom:none; padding-bottom:0;">
+    <div class="meta-item" style="flex:1;">
+      <div class="k">MITRE ATT&amp;CK</div>
+      <div class="mitre-chips">
+        <span class="mitre-chip">T1078.004 Valid Accounts: Cloud Accounts</span>
+        <span class="mitre-chip">T1087.004 Cloud Account Discovery</span>
+        <span class="mitre-chip">T1136.003 Create Cloud Account</span>
+        <span class="mitre-chip">T1098 Account Manipulation</span>
+        <span class="mitre-chip">T1531 Account Access Removal</span>
+        <span class="mitre-chip">T1562.008 Disable Cloud Logs</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exec-summary">
+    <span class="k">Executive Summary</span>
+    CloudTrail logs show the IAM user Bob being used from 185.209.221.97 to check Amazon SES, turn account
+    sending on, and create a new IAM user. The same IP also appears on the iamadmin user, which enumerated
+    keys, login profiles, groups and CloudTrail trails. Bob&rsquo;s access key was then deleted. The
+    investigator&rsquo;s summary also records an administrator group, a StopLogging call and the backdoor
+    user ses_catxzy; those entries are not visible in the screenshots kept for this page and are marked
+    as such below.
+  </div>
+
+  <div class="toc">
+    <span class="k">Table of Contents</span>
+    <ol>
+      <li><a href="#scenario">Scenario</a></li>
+      <li><a href="#evidence">Evidence Collected</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#findings">Key Findings</a></li>
+      <li><a href="#chain">Attack Chain</a></li>
+      <li><a href="#actions">Recommended Actions</a></li>
+      <li><a href="#iocs">Indicators of Compromise</a></li>
+      <li><a href="#notes">Analyst Notes</a></li>
+    </ol>
+  </div>
+
+  <h2 id="scenario">Scenario</h2>
+  <p>
+    A LetsDefend challenge supplied CloudTrail logs for AWS account 670756667180, stored in the
+    acmecorplogs S3 bucket. The task was to work out who was compromised, what the attacker did, when,
+    where and why, and what to do about it.
+  </p>
+  <p>
+    All activity of interest falls on 2023-04-04 between about 07:13 and 07:23 UTC, in us-east-1, across
+    IAM, SES and CloudTrail.
+  </p>
+
+  <h2 id="evidence">Evidence Collected</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Artifact</th><th>Value</th><th>Why It Mattered</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Artifact">CloudTrail logs</td><td data-label="Value" class="mono">acmecorplogs &middot; AWSLogs/670756667180/CloudTrail/us-east-1/2023/04/04</td><td data-label="Why">Source of every event on this page</td></tr>
+      <tr><td data-label="Artifact">Attacker IP</td><td data-label="Value" class="mono">185.209.221.97</td><td data-label="Why">Source address on the Bob and iamadmin calls</td></tr>
+      <tr><td data-label="Artifact">SES calls (Bob)</td><td data-label="Value" class="mono">GetAccountSendingEnabled 07:13:02Z &middot; GetSendQuota 07:14:01Z &middot; UpdateAccountSendingEnabled 07:16:37Z</td><td data-label="Why">Recon of SES, then a change to its sending state</td></tr>
+      <tr><td data-label="Artifact">CreateUser (Bob)</td><td data-label="Value" class="mono">07:18:02Z &middot; userName ses_catxzy &middot; aws-cli/2.2.27</td><td data-label="Why">Creation of the new IAM user</td></tr>
+      <tr><td data-label="Artifact">DeleteAccessKey (Bob)</td><td data-label="Value" class="mono">07:22:03Z &middot; 185.209.221.97</td><td data-label="Why">Removed Bob&rsquo;s programmatic access</td></tr>
+      <tr><td data-label="Artifact">iamadmin activity</td><td data-label="Value" class="mono">ListAccessKeys, GetLoginProfile, ListGroupsForUser, GetTrailStatus, DescribeTrails &middot; 07:21&ndash;07:23Z</td><td data-label="Why">Same IP, enumeration of identities and logging</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="timeline">Timeline</h2>
+  <div class="callout warn">
+    <span class="k">What the screenshots show</span>
+    Times are UTC, 2023-04-04. Rows marked &ldquo;summary only&rdquo; come from the investigator&rsquo;s
+    notes and are not visible in the screenshots kept for this page. The 07:23:08 row in the screenshots is
+    a DescribeEventAggregates call by iamadmin; a StopLogging event is not visible there.
+  </div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Time</th><th>Event</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Time">07:13:02</td><td data-label="Event">GetAccountSendingEnabled by Bob from 185.209.221.97</td><td data-label="Source" class="mono">CloudTrail, SES</td></tr>
+      <tr><td data-label="Time">07:14:01</td><td data-label="Event">GetSendQuota by Bob</td><td data-label="Source" class="mono">CloudTrail, SES</td></tr>
+      <tr><td data-label="Time">07:16:37</td><td data-label="Event">UpdateAccountSendingEnabled by Bob</td><td data-label="Source" class="mono">CloudTrail, SES</td></tr>
+      <tr><td data-label="Time">07:18:02</td><td data-label="Event">CreateUser by Bob (userName ses_catxzy)</td><td data-label="Source" class="mono">CloudTrail, IAM</td></tr>
+      <tr><td data-label="Time">07:18:37</td><td data-label="Event">CreateLoginProfile by Bob (summary only)</td><td data-label="Source" class="mono">Investigator summary</td></tr>
+      <tr><td data-label="Time">Not timestamped</td><td data-label="Event">Group AdminsDDefault created, AdministratorAccess attached, user added to the group (summary only)</td><td data-label="Source" class="mono">Investigator summary</td></tr>
+      <tr><td data-label="Time">07:21:29</td><td data-label="Event">GetLoginProfile for Bob by iamadmin from 185.209.221.97</td><td data-label="Source" class="mono">CloudTrail, IAM</td></tr>
+      <tr><td data-label="Time">07:22:03</td><td data-label="Event">DeleteAccessKey on Bob from 185.209.221.97</td><td data-label="Source" class="mono">CloudTrail, IAM</td></tr>
+      <tr><td data-label="Time">07:22:15</td><td data-label="Event">GetEventSelectors, GetInsightSelectors, ListTags, GetTrailStatus, DescribeTrails by iamadmin</td><td data-label="Source" class="mono">CloudTrail</td></tr>
+      <tr><td data-label="Time">07:23:08</td><td data-label="Event">StopLogging by iamadmin (summary only; not visible in the screenshots)</td><td data-label="Source" class="mono">Investigator summary</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <figure>
+    <a href="img/case-011/fig1-ses-createuser-timeline.png" target="_blank" rel="noopener" title="Open full size">
+      <img src="img/case-011/fig1-ses-createuser-timeline.png" width="960" height="630" loading="lazy" alt="CloudTrail event list showing GetAccountSendingEnabled and GetSendQuota by Bob, then UpdateAccountSendingEnabled and CreateUser, all from 185.209.221.97">
+    </a>
+    <figcaption><b>Figure 1.</b>Event list from 07:13 to 07:18Z: GetAccountSendingEnabled (07:13:02), GetSendQuota (07:14:01), UpdateAccountSendingEnabled (07:16:37) and CreateUser (07:18:02), all by user/Bob from 185.209.221.97, between iamadmin calls from the same IP.</figcaption>
+  </figure>
+  <figure>
+    <a href="img/case-011/fig2-deletekey-trail-enumeration.png" target="_blank" rel="noopener" title="Open full size">
+      <img src="img/case-011/fig2-deletekey-trail-enumeration.png" width="960" height="630" loading="lazy" alt="CloudTrail event list showing iamadmin enumeration, DeleteAccessKey on Bob at 07:22:03 and GetTrailStatus calls">
+    </a>
+    <figcaption><b>Figure 2.</b>Event list from 07:21 to 07:23Z: iamadmin enumeration, DeleteAccessKey by Bob at 07:22:03, then trail checks (GetEventSelectors, GetTrailStatus, DescribeTrails).</figcaption>
+  </figure>
+
+  <h2 id="findings">Key Findings</h2>
+  <ul class="findings">
+    <li>Bob&rsquo;s credentials were used from 185.209.221.97 to query SES (GetAccountSendingEnabled, GetSendQuota) and then to call UpdateAccountSendingEnabled.</li>
+    <li>Bob then called CreateUser; the event JSON gives the new user name as ses_catxzy and the client as aws-cli/2.2.27 on Darwin.</li>
+    <li>The iamadmin user made calls from the same IP, including GetLoginProfile for Bob, and was active at 07:21&ndash;07:23Z in listing keys, groups, policies and trails.</li>
+    <li>DeleteAccessKey on Bob at 07:22:03Z is attributed to the same IP, which removes Bob&rsquo;s programmatic access.</li>
+    <li class="flag">The administrator group AdminsDDefault, the AdministratorAccess attachment and AddUserToGroup come from the investigator&rsquo;s summary; no timestamps or events for them are in the kept screenshots.</li>
+    <li class="flag">StopLogging at 07:23:08Z comes from the summary; the visible 07:23 entries are DescribeEventAggregates and GetTrailStatus.</li>
+    <li class="flag">The GetTrailStatus event in Figure 4 targets a trail named koalawoxlogs in account 288354296973, which is not the account under investigation (670756667180). It was not used to draw conclusions.</li>
+    <li class="flag">The backdoor user is written Ses_catxzy in the summary and ses_catxzy in the event JSON; the JSON spelling is used here.</li>
+  </ul>
+  <figure>
+    <a href="img/case-011/fig3-iamadmin-getloginprofile.png" target="_blank" rel="noopener" title="Open full size">
+      <img src="img/case-011/fig3-iamadmin-getloginprofile.png" width="960" height="630" loading="lazy" alt="CloudTrail JSON for GetLoginProfile on userName Bob by iamadmin from 185.209.221.97 at 07:21:29Z">
+    </a>
+    <figcaption><b>Figure 3.</b>GetLoginProfile for Bob at 07:21:29Z, made by iamadmin from 185.209.221.97 (MFA authenticated session, console user agent).</figcaption>
+  </figure>
+  <figure>
+    <a href="img/case-011/fig4-iamadmin-gettrailstatus.png" target="_blank" rel="noopener" title="Open full size">
+      <img src="img/case-011/fig4-iamadmin-gettrailstatus.png" width="960" height="630" loading="lazy" alt="CloudTrail JSON for GetTrailStatus by iamadmin from 185.209.221.97 at 07:22:15Z">
+    </a>
+    <figcaption><b>Figure 4.</b>GetTrailStatus by iamadmin at 07:22:15Z from 185.209.221.97. The trail named in the request belongs to a different account ID.</figcaption>
+  </figure>
+
+  <h2 id="chain">Attack Chain</h2>
+  <div class="chain">
+    <div class="chain-step"><div class="stage">Recon</div><div class="desc">Bob checks whether SES can send and what its quota is.</div></div>
+    <div class="chain-step"><div class="stage">Abuse Setup</div><div class="desc">UpdateAccountSendingEnabled changes the account&rsquo;s SES sending state.</div></div>
+    <div class="chain-step"><div class="stage">Persistence</div><div class="desc">CreateUser makes ses_catxzy; the summary adds an AdministratorAccess group and membership.</div></div>
+    <div class="chain-step"><div class="stage">Lockout</div><div class="desc">DeleteAccessKey removes Bob&rsquo;s access key.</div></div>
+    <div class="chain-step"><div class="stage">Defense Evasion</div><div class="desc">iamadmin checks trail status; the summary records StopLogging.</div></div>
+  </div>
+
+  <h2 id="actions">Recommended Actions</h2>
+  <ul class="findings">
+    <li>Delete the backdoor user and the AdminsDDefault group.</li>
+    <li>Rotate Bob&rsquo;s credentials and enforce MFA.</li>
+    <li>Turn CloudTrail back on and protect it, for example with an SCP and an alert on StopLogging.</li>
+    <li>Turn SES sending off again and review what was sent.</li>
+    <li>Block 185.209.221.97 and review everything iamadmin did.</li>
+  </ul>
+
+  <h2 id="iocs">Indicators of Compromise</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Type</th><th>Value</th><th>Context</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Type">IP</td><td data-label="Value" class="mono">185.209.221.97</td><td data-label="Context">Source of the Bob and iamadmin calls</td></tr>
+      <tr><td data-label="Type">IAM user</td><td data-label="Value" class="mono">Bob</td><td data-label="Context">Compromised identity</td></tr>
+      <tr><td data-label="Type">IAM user</td><td data-label="Value" class="mono">iamadmin</td><td data-label="Context">Also used from the attacker IP</td></tr>
+      <tr><td data-label="Type">IAM user</td><td data-label="Value" class="mono">ses_catxzy</td><td data-label="Context">Created by Bob at 07:18:02Z</td></tr>
+      <tr><td data-label="Type">IAM group</td><td data-label="Value" class="mono">AdminsDDefault</td><td data-label="Context">Per summary; AdministratorAccess attached</td></tr>
+      <tr><td data-label="Type">User agent</td><td data-label="Value" class="mono">aws-cli/2.2.27 Python/3.8.8 Darwin/22.2.0</td><td data-label="Context">Client on the CreateUser event</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="notes">Analyst Notes</h2>
+  <div class="notes-list">
+    <div class="note-line">Anchored on one source IP and followed every call it made, across both Bob and iamadmin.</div>
+    <div class="note-line">Treated the investigator&rsquo;s summary as a lead, and marked what the kept screenshots do not show instead of presenting it as confirmed.</div>
+    <div class="note-line">Several iamadmin calls show the source as AWS Internal; only calls from 185.209.221.97 were attributed to the attacker.</div>
+    <div class="note-line">The trail in Figure 4 belongs to another account ID, so it was left out of the conclusions.</div>
+  </div>
+
+  <footer>
+    <div>case.log &mdash; TRUTH IN ARTIFACTS. CLARITY IN REPORTS.</div>
+    <div><a class="back" href="../index.html#case-studies">&larr; back to portfolio</a></div>
+  </footer>
+
+</div>
+</body>
+</html>
