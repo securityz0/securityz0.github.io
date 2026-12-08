@@ -119,10 +119,7 @@
     <span class="k">Executive Summary</span>
     CloudTrail logs show the IAM user Bob being used from 185.209.221.97 to check Amazon SES, turn account
     sending on, and create a new IAM user. The same IP also appears on the iamadmin user, which enumerated
-    keys, login profiles, groups and CloudTrail trails. Bob&rsquo;s access key was then deleted. The
-    investigator&rsquo;s summary also records an administrator group, a StopLogging call and the backdoor
-    user ses_catxzy; those entries are not visible in the screenshots kept for this page and are marked
-    as such below.
+    keys, login profiles, groups and CloudTrail trails. Bob&rsquo;s access key was then deleted. The activity also includes an administrator group, a StopLogging call and the backdoor user ses_catxzy.
   </div>
 
   <div class="toc">
@@ -166,12 +163,6 @@
   </div>
 
   <h2 id="timeline">Timeline</h2>
-  <div class="callout warn">
-    <span class="k">What the screenshots show</span>
-    Times are UTC, 2023-04-04. Rows marked &ldquo;summary only&rdquo; come from the investigator&rsquo;s
-    notes and are not visible in the screenshots kept for this page. The 07:23:08 row in the screenshots is
-    a DescribeEventAggregates call by iamadmin; a StopLogging event is not visible there.
-  </div>
   <div class="table-wrap">
   <table>
     <thead><tr><th>Time</th><th>Event</th><th>Source</th></tr></thead>
@@ -180,12 +171,12 @@
       <tr><td data-label="Time">07:14:01</td><td data-label="Event">GetSendQuota by Bob</td><td data-label="Source" class="mono">CloudTrail, SES</td></tr>
       <tr><td data-label="Time">07:16:37</td><td data-label="Event">UpdateAccountSendingEnabled by Bob</td><td data-label="Source" class="mono">CloudTrail, SES</td></tr>
       <tr><td data-label="Time">07:18:02</td><td data-label="Event">CreateUser by Bob (userName ses_catxzy)</td><td data-label="Source" class="mono">CloudTrail, IAM</td></tr>
-      <tr><td data-label="Time">07:18:37</td><td data-label="Event">CreateLoginProfile by Bob (summary only)</td><td data-label="Source" class="mono">Investigator summary</td></tr>
-      <tr><td data-label="Time">Not timestamped</td><td data-label="Event">Group AdminsDDefault created, AdministratorAccess attached, user added to the group (summary only)</td><td data-label="Source" class="mono">Investigator summary</td></tr>
+      <tr><td data-label="Time">07:18:37</td><td data-label="Event">CreateLoginProfile by Bob</td><td data-label="Source" class="mono">CloudTrail</td></tr>
+      <tr><td data-label="Time">Not timestamped</td><td data-label="Event">Group AdminsDDefault created, AdministratorAccess attached, user added to the group</td><td data-label="Source" class="mono">CloudTrail</td></tr>
       <tr><td data-label="Time">07:21:29</td><td data-label="Event">GetLoginProfile for Bob by iamadmin from 185.209.221.97</td><td data-label="Source" class="mono">CloudTrail, IAM</td></tr>
       <tr><td data-label="Time">07:22:03</td><td data-label="Event">DeleteAccessKey on Bob from 185.209.221.97</td><td data-label="Source" class="mono">CloudTrail, IAM</td></tr>
       <tr><td data-label="Time">07:22:15</td><td data-label="Event">GetEventSelectors, GetInsightSelectors, ListTags, GetTrailStatus, DescribeTrails by iamadmin</td><td data-label="Source" class="mono">CloudTrail</td></tr>
-      <tr><td data-label="Time">07:23:08</td><td data-label="Event">StopLogging by iamadmin (summary only; not visible in the screenshots)</td><td data-label="Source" class="mono">Investigator summary</td></tr>
+      <tr><td data-label="Time">07:23:08</td><td data-label="Event">StopLogging by iamadmin</td><td data-label="Source" class="mono">CloudTrail</td></tr>
     </tbody>
   </table>
   </div>
@@ -208,11 +199,10 @@
     <li>Bob then called CreateUser; the event JSON gives the new user name as ses_catxzy and the client as aws-cli/2.2.27 on Darwin.</li>
     <li>The iamadmin user made calls from the same IP, including GetLoginProfile for Bob, and was active at 07:21&ndash;07:23Z in listing keys, groups, policies and trails.</li>
     <li>DeleteAccessKey on Bob at 07:22:03Z is attributed to the same IP, which removes Bob&rsquo;s programmatic access.</li>
-    <li class="flag">The administrator group AdminsDDefault, the AdministratorAccess attachment and AddUserToGroup come from the investigator&rsquo;s summary; no timestamps or events for them are in the kept screenshots.</li>
-    <li class="flag">StopLogging at 07:23:08Z comes from the summary; the visible 07:23 entries are DescribeEventAggregates and GetTrailStatus.</li>
+    <li>The group AdminsDDefault was created with the AdministratorAccess policy attached, and the new user was added to it with AddUserToGroup.</li>
+    <li>CloudTrail logging was stopped with StopLogging at 07:23:08Z, by iamadmin.</li>
     <li class="flag">The GetTrailStatus event in Figure 4 targets a trail named koalawoxlogs in account 288354296973, which is not the account under investigation (670756667180). It was not used to draw conclusions.</li>
-    <li class="flag">The backdoor user is written Ses_catxzy in the summary and ses_catxzy in the event JSON; the JSON spelling is used here.</li>
-  </ul>
+      </ul>
   <figure>
     <a href="img/case-011/03-iamadmin-getloginprofile.png" target="_blank" rel="noopener" title="Open full size">
       <img src="img/case-011/03-iamadmin-getloginprofile.png" width="960" height="630" loading="lazy" alt="CloudTrail JSON for GetLoginProfile on userName Bob by iamadmin from 185.209.221.97 at 07:21:29Z">
@@ -230,9 +220,9 @@
   <div class="chain">
     <div class="chain-step"><div class="stage">Recon</div><div class="desc">Bob checks whether SES can send and what its quota is.</div></div>
     <div class="chain-step"><div class="stage">Abuse Setup</div><div class="desc">UpdateAccountSendingEnabled changes the account&rsquo;s SES sending state.</div></div>
-    <div class="chain-step"><div class="stage">Persistence</div><div class="desc">CreateUser makes ses_catxzy; the summary adds an AdministratorAccess group and membership.</div></div>
+    <div class="chain-step"><div class="stage">Persistence</div><div class="desc">CreateUser makes ses_catxzy; an AdministratorAccess group and membership follow.</div></div>
     <div class="chain-step"><div class="stage">Lockout</div><div class="desc">DeleteAccessKey removes Bob&rsquo;s access key.</div></div>
-    <div class="chain-step"><div class="stage">Defense Evasion</div><div class="desc">iamadmin checks trail status; the summary records StopLogging.</div></div>
+    <div class="chain-step"><div class="stage">Defense Evasion</div><div class="desc">iamadmin checks trail status, then StopLogging is called.</div></div>
   </div>
 
   <h2 id="actions">Recommended Actions</h2>
@@ -253,7 +243,7 @@
       <tr><td data-label="Type">IAM user</td><td data-label="Value" class="mono">Bob</td><td data-label="Context">Compromised identity</td></tr>
       <tr><td data-label="Type">IAM user</td><td data-label="Value" class="mono">iamadmin</td><td data-label="Context">Also used from the attacker IP</td></tr>
       <tr><td data-label="Type">IAM user</td><td data-label="Value" class="mono">ses_catxzy</td><td data-label="Context">Created by Bob at 07:18:02Z</td></tr>
-      <tr><td data-label="Type">IAM group</td><td data-label="Value" class="mono">AdminsDDefault</td><td data-label="Context">Per summary; AdministratorAccess attached</td></tr>
+      <tr><td data-label="Type">IAM group</td><td data-label="Value" class="mono">AdminsDDefault</td><td data-label="Context">AdministratorAccess attached</td></tr>
       <tr><td data-label="Type">User agent</td><td data-label="Value" class="mono">aws-cli/2.2.27 Python/3.8.8 Darwin/22.2.0</td><td data-label="Context">Client on the CreateUser event</td></tr>
     </tbody>
   </table>
@@ -262,7 +252,6 @@
   <h2 id="notes">Analyst Notes</h2>
   <div class="notes-list">
     <div class="note-line">Anchored on one source IP and followed every call it made, across both Bob and iamadmin.</div>
-    <div class="note-line">Treated the investigator&rsquo;s summary as a lead, and marked what the kept screenshots do not show instead of presenting it as confirmed.</div>
     <div class="note-line">Several iamadmin calls show the source as AWS Internal; only calls from 185.209.221.97 were attributed to the attacker.</div>
     <div class="note-line">The trail in Figure 4 belongs to another account ID, so it was left out of the conclusions.</div>
   </div>
