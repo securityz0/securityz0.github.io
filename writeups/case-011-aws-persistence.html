@@ -190,14 +190,14 @@
   </table>
   </div>
   <figure>
-    <a href="img/case-011/fig1-ses-createuser-timeline.png" target="_blank" rel="noopener" title="Open full size">
-      <img src="img/case-011/fig1-ses-createuser-timeline.png" width="960" height="630" loading="lazy" alt="CloudTrail event list showing GetAccountSendingEnabled and GetSendQuota by Bob, then UpdateAccountSendingEnabled and CreateUser, all from 185.209.221.97">
+    <a href="img/case-011/01-ses-recon-createuser-timeline.png" target="_blank" rel="noopener" title="Open full size">
+      <img src="img/case-011/01-ses-recon-createuser-timeline.png" width="960" height="630" loading="lazy" alt="CloudTrail event list showing GetAccountSendingEnabled and GetSendQuota by Bob, then UpdateAccountSendingEnabled and CreateUser, all from 185.209.221.97">
     </a>
     <figcaption><b>Figure 1.</b>Event list from 07:13 to 07:18Z: GetAccountSendingEnabled (07:13:02), GetSendQuota (07:14:01), UpdateAccountSendingEnabled (07:16:37) and CreateUser (07:18:02), all by user/Bob from 185.209.221.97, between iamadmin calls from the same IP.</figcaption>
   </figure>
   <figure>
-    <a href="img/case-011/fig2-deletekey-trail-enumeration.png" target="_blank" rel="noopener" title="Open full size">
-      <img src="img/case-011/fig2-deletekey-trail-enumeration.png" width="960" height="630" loading="lazy" alt="CloudTrail event list showing iamadmin enumeration, DeleteAccessKey on Bob at 07:22:03 and GetTrailStatus calls">
+    <a href="img/case-011/02-deleteaccesskey-trail-enumeration.png" target="_blank" rel="noopener" title="Open full size">
+      <img src="img/case-011/02-deleteaccesskey-trail-enumeration.png" width="960" height="630" loading="lazy" alt="CloudTrail event list showing iamadmin enumeration, DeleteAccessKey on Bob at 07:22:03 and GetTrailStatus calls">
     </a>
     <figcaption><b>Figure 2.</b>Event list from 07:21 to 07:23Z: iamadmin enumeration, DeleteAccessKey by Bob at 07:22:03, then trail checks (GetEventSelectors, GetTrailStatus, DescribeTrails).</figcaption>
   </figure>
@@ -214,14 +214,14 @@
     <li class="flag">The backdoor user is written Ses_catxzy in the summary and ses_catxzy in the event JSON; the JSON spelling is used here.</li>
   </ul>
   <figure>
-    <a href="img/case-011/fig3-iamadmin-getloginprofile.png" target="_blank" rel="noopener" title="Open full size">
-      <img src="img/case-011/fig3-iamadmin-getloginprofile.png" width="960" height="630" loading="lazy" alt="CloudTrail JSON for GetLoginProfile on userName Bob by iamadmin from 185.209.221.97 at 07:21:29Z">
+    <a href="img/case-011/03-iamadmin-getloginprofile.png" target="_blank" rel="noopener" title="Open full size">
+      <img src="img/case-011/03-iamadmin-getloginprofile.png" width="960" height="630" loading="lazy" alt="CloudTrail JSON for GetLoginProfile on userName Bob by iamadmin from 185.209.221.97 at 07:21:29Z">
     </a>
     <figcaption><b>Figure 3.</b>GetLoginProfile for Bob at 07:21:29Z, made by iamadmin from 185.209.221.97 (MFA authenticated session, console user agent).</figcaption>
   </figure>
   <figure>
-    <a href="img/case-011/fig4-iamadmin-gettrailstatus.png" target="_blank" rel="noopener" title="Open full size">
-      <img src="img/case-011/fig4-iamadmin-gettrailstatus.png" width="960" height="630" loading="lazy" alt="CloudTrail JSON for GetTrailStatus by iamadmin from 185.209.221.97 at 07:22:15Z">
+    <a href="img/case-011/04-iamadmin-gettrailstatus.png" target="_blank" rel="noopener" title="Open full size">
+      <img src="img/case-011/04-iamadmin-gettrailstatus.png" width="960" height="630" loading="lazy" alt="CloudTrail JSON for GetTrailStatus by iamadmin from 185.209.221.97 at 07:22:15Z">
     </a>
     <figcaption><b>Figure 4.</b>GetTrailStatus by iamadmin at 07:22:15Z from 185.209.221.97. The trail named in the request belongs to a different account ID.</figcaption>
   </figure>
