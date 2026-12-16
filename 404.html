@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 | Not found | Alisson</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon/favicon-180.png">
+<link rel="shortcut icon" href="/favicon/favicon.ico">
+<style>
+  :root{
+    --bg:#05070d; --panel:#0b0f1a; --panel-2:#0e1420; --border:#1c2536; --border-bright:#2b3a52;
+    --blue:#3b82f6; --blue-bright:#7cb2ff; --text:#e6ecf5; --muted:#7584a0; --muted-2:#8a97ad;
+    --mono:'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--mono); line-height:1.6;
+    min-height:100vh; display:flex; align-items:center; justify-content:center; padding:40px 6vw; overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none;
+    background-image:linear-gradient(rgba(59,130,246,0.05) 1px, transparent 1px),linear-gradient(90deg, rgba(59,130,246,0.05) 1px, transparent 1px);
+    background-size:42px 42px;
+    mask-image:radial-gradient(ellipse 90% 70% at 50% 40%, black 30%, transparent 85%);
+  }
+  a{color:inherit; text-decoration:none;}
+  .box{position:relative; width:100%; max-width:640px;}
+  .terminal{background:var(--panel); border:1px solid var(--border); border-radius:8px; overflow:hidden;}
+  .bar{display:flex; align-items:center; gap:8px; padding:10px 14px; background:var(--panel-2); border-bottom:1px solid var(--border);}
+  .dot{width:9px; height:9px; border-radius:50%; background:var(--border-bright);}
+  .dot.b{background:var(--blue);}
+  .bar span{margin-left:8px; font-size:11px; color:var(--muted);}
+  .body{padding:28px 26px 30px; font-size:14px; color:var(--muted-2);}
+  .body p{margin-bottom:10px; word-break:break-all;}
+  .prompt::before{content:"$ "; color:var(--blue-bright);}
+  .err{color:var(--blue-bright);}
+  .code{
+    font-size:clamp(64px,16vw,108px); font-weight:800; line-height:1; margin:22px 0 14px;
+    background:linear-gradient(180deg,#fff 0%, var(--blue-bright) 120%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:0 0 60px rgba(59,130,246,.25);
+  }
+  .hint{margin:18px 0 26px; font-size:13px; color:var(--muted-2);}
+  .cta{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{border:1px solid var(--border-bright); padding:12px 22px; font-size:13px; color:var(--text); background:var(--panel); transition:all .2s;}
+  .btn:hover{border-color:var(--blue); color:var(--blue-bright); box-shadow:0 0 0 1px var(--blue) inset;}
+  .btn.primary{background:var(--blue); border-color:var(--blue); color:#04101f; font-weight:700;}
+  .btn.primary:hover{background:var(--blue-bright); box-shadow:0 0 24px rgba(59,130,246,.5);}
+  .cursor{display:inline-block; width:.55em; height:1em; background:var(--blue-bright); vertical-align:-2px; animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .foot{margin-top:18px; font-size:11px; color:var(--muted); text-align:center;}
+  @media (prefers-reduced-motion: reduce){*{animation:none !important;}}
+  a:focus-visible{outline:2px solid var(--blue-bright); outline-offset:3px;}
+</style>
+</head>
+<body>
+<main class="box">
+  <div class="terminal">
+    <div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot b"></div><span>404.log</span></div>
+    <div class="body">
+      <p class="prompt">cat <span id="path">/this-page</span></p>
+      <p class="err">cat: no such file or directory</p>
+      <div class="code">404</div>
+      <p class="hint">Nothing at this address. The case may have been renamed or the link may be wrong.<span class="cursor" aria-hidden="true"></span></p>
+      <div class="cta">
+        <a class="btn primary" href="/">./home</a>
+        <a class="btn" href="/#case-studies">./case-studies</a>
+        <a class="btn" href="/#coverage">./coverage</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot">securityz0 // case.log</div>
+</main>
+<script>
+  try{ document.getElementById('path').textContent = location.pathname.slice(0,80) || '/'; }catch(e){}
+</script>
+</body>
+</html>
