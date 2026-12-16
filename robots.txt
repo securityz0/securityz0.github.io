@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://securityz0.com/sitemap.xml

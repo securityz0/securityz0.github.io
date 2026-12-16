@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://securityz0.com/</loc></url>
+  <url><loc>https://securityz0.com/writeups/case-011-aws-persistence.html</loc></url>
+  <url><loc>https://securityz0.com/writeups/case-010-fodhelper-uac-bypass.html</loc></url>
+  <url><loc>https://securityz0.com/writeups/case-009-qakbot-phishing.html</loc></url>
+  <url><loc>https://securityz0.com/writeups/case-008-orbit-breach.html</loc></url>
+  <url><loc>https://securityz0.com/writeups/case-007-tabflow-extension.html</loc></url>
+  <url><loc>https://securityz0.com/writeups/case-006-windows-memory-forensics.html</loc></url>
+  <url><loc>https://securityz0.com/writeups/case-005-tomcat-rce.html</loc></url>
+  <url><loc>https://securityz0.com/writeups/case-004-usb-forensics.html</loc></url>
+  <url><loc>https://securityz0.com/writeups/case-003-golden-ticket.html</loc></url>
+  <url><loc>https://securityz0.com/writeups/case-002-threat-hunting.html</loc></url>
+  <url><loc>https://securityz0.com/writeups/case-001-win-forensics.html</loc></url>
+</urlset>

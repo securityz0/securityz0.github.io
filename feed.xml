@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>securityz0 | Blue Team investigations</title>
+  <link>https://securityz0.com/</link>
+  <atom:link href="https://securityz0.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>DFIR and Blue Team write-ups by Alisson: LetsDefend alerts and challenges, newest case first.</description>
+  <language>en</language>
+  <item>
+    <title>AWS PerSEStence: Compromised IAM User, SES Abuse and Admin Backdoor | LetsDefend AWS PerSEStence Challenge Write-up</title>
+    <link>https://securityz0.com/writeups/case-011-aws-persistence.html</link>
+    <guid>https://securityz0.com/writeups/case-011-aws-persistence.html</guid>
+    <description>LetsDefend AWS PerSEStence challenge write-up. CloudTrail analysis of a compromised IAM user: SES recon and enablement, a backdoor admin user, access key deletion and attempts to blind logging.</description>
+  </item>
+  <item>
+    <title>Fodhelper UAC Bypass: From Phishing Link to Rogue Admin Account | LetsDefend SOC268 Alert Write-up | Alisson</title>
+    <link>https://securityz0.com/writeups/case-010-fodhelper-uac-bypass.html</link>
+    <guid>https://securityz0.com/writeups/case-010-fodhelper-uac-bypass.html</guid>
+    <description>LetsDefend SOC268 alert write-up. Malware case study: tracing a phishing link to a UAC bypass through fodhelper.exe and the local administrator account it created, with Sysmon, registry and binary evidence.</description>
+  </item>
+  <item>
+    <title>Qakbot Phishing: Macro Execution and Host Reconnaissance | LetsDefend SOC214 Alert Write-up | Alisson</title>
+    <link>https://securityz0.com/writeups/case-009-qakbot-phishing.html</link>
+    <guid>https://securityz0.com/writeups/case-009-qakbot-phishing.html</guid>
+    <description>LetsDefend SOC214 alert write-up. Malware case study: tracing a Qakbot-style phishing chain from a 7z attachment through a macro-enabled workbook, a malicious shortcut and a reconnaissance batch script.</description>
+  </item>
+  <item>
+    <title>Orbit Breach: Satellite Ground Station Compromise | LetsDefend Orbit Breach Challenge Write-up | Alisson</title>
+    <link>https://securityz0.com/writeups/case-008-orbit-breach.html</link>
+    <guid>https://securityz0.com/writeups/case-008-orbit-breach.html</guid>
+    <description>LetsDefend Orbit Breach challenge write-up. Network forensics case study: reconstructing a VPN-to-satellite-command intrusion chain from a single PCAP capture, including a parallel decoy session.</description>
+  </item>
+  <item>
+    <title>TabFlow Pro: USB-Delivered Malicious Browser Extension | LetsDefend TabFlow Pro Challenge Write-up | Alisson</title>
+    <link>https://securityz0.com/writeups/case-007-tabflow-extension.html</link>
+    <guid>https://securityz0.com/writeups/case-007-tabflow-extension.html</guid>
+    <description>LetsDefend TabFlow Pro challenge write-up. Malware case study: reconstructing a USB-delivered malicious Chrome extension used for credential and cookie theft, from physical access to C2 exfiltration.</description>
+  </item>
+  <item>
+    <title>Windows Memory Forensics: Ransomware Delivery | LetsDefend Windows Memory Dump Challenge Write-up | Alisson</title>
+    <link>https://securityz0.com/writeups/case-006-windows-memory-forensics.html</link>
+    <guid>https://securityz0.com/writeups/case-006-windows-memory-forensics.html</guid>
+    <description>LetsDefend Windows Memory Dump challenge write-up. Memory forensics case study: identifying a ransomware delivery chain and system modifications through Volatility analysis of a Windows memory dump.</description>
+  </item>
+  <item>
+    <title>Apache Tomcat Serialized Payload RCE: LetsDefend SOC334 Alert Write-up | Alisson</title>
+    <link>https://securityz0.com/writeups/case-005-tomcat-rce.html</link>
+    <guid>https://securityz0.com/writeups/case-005-tomcat-rce.html</guid>
+    <description>LetsDefend SOC334 alert write-up. Web security case study: investigating a JSP web shell deployed via Apache Tomcat RCE (CVE-2024-50379) and subsequent host enumeration.</description>
+  </item>
+  <item>
+    <title>USB Data Exfiltration Investigation: LetsDefend USB Forensics Challenge Write-up | Alisson</title>
+    <link>https://securityz0.com/writeups/case-004-usb-forensics.html</link>
+    <guid>https://securityz0.com/writeups/case-004-usb-forensics.html</guid>
+    <description>LetsDefend USB Forensics challenge write-up. Digital forensics case study: tracing USB device activity and PII file access using registry, shellbag, and jump list artifacts.</description>
+  </item>
+  <item>
+    <title>Golden Ticket Investigation: LetsDefend Golden Ticket Challenge Write-up | Alisson</title>
+    <link>https://securityz0.com/writeups/case-003-golden-ticket.html</link>
+    <guid>https://securityz0.com/writeups/case-003-golden-ticket.html</guid>
+    <description>LetsDefend Golden Ticket challenge write-up. Active Directory case study: reconstructing an AS-REP roasting to Golden Ticket attack chain via Kerberos event log analysis.</description>
+  </item>
+  <item>
+    <title>Masqueraded Executable Intrusion: LetsDefend Write-up | Alisson</title>
+    <link>https://securityz0.com/writeups/case-002-threat-hunting.html</link>
+    <guid>https://securityz0.com/writeups/case-002-threat-hunting.html</guid>
+    <description>LetsDefend write-up. Threat hunting case study: tracing a masqueraded executable through host enumeration, persistence, and post-exploitation using Sysmon telemetry.</description>
+  </item>
+  <item>
+    <title>Windows Endpoint Compromise: LetsDefend Windows Forensics Challenge Write-up | Alisson</title>
+    <link>https://securityz0.com/writeups/case-001-win-forensics.html</link>
+    <guid>https://securityz0.com/writeups/case-001-win-forensics.html</guid>
+    <description>LetsDefend Windows Forensics challenge write-up. DFIR case study: manual triage image analysis reconstructing a phishing-to-RDP intrusion chain.</description>
+  </item>
+</channel>
+</rss>

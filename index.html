@@ -16,6 +16,7 @@
 <meta name="twitter:title" content="Alisson | Blue Team, DFIR &amp; Threat Hunting Portfolio">
 <meta name="twitter:description" content="Alisson, Blue Team analyst candidate. 11 published LetsDefend investigations: DFIR, threat hunting, memory and network forensics, malware and cloud CloudTrail analysis.">
 <meta name="twitter:image" content="https://securityz0.com/og.png">
+<link rel="alternate" type="application/rss+xml" title="securityz0 investigations" href="/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="favicon/favicon-180.png">
@@ -30,7 +31,7 @@
     --blue:#3b82f6;
     --blue-bright:#7cb2ff;
     --text:#e6ecf5;
-    --muted:#65728a;
+    --muted:#7584a0;
     --muted-2:#8a97ad;
     --mono: 'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   }
@@ -65,7 +66,7 @@
   }
 
   a{color:inherit; text-decoration:none;}
-  section{position:relative; z-index:1; padding:110px 6vw;}
+  section{position:relative; z-index:1; padding:80px 6vw;}
   .label{
     font-size:12px; letter-spacing:.18em; text-transform:uppercase;
     color:var(--blue-bright); display:flex; align-items:center; gap:10px; margin-bottom:28px;
@@ -204,6 +205,44 @@
   .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
 
 
+
+  /* METHOD STRIP */
+  .method{margin-top:70px;}
+  .method .mlabel{font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted-2); margin-bottom:22px;}
+  .method-grid{display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--border); background:var(--panel);}
+  .step{padding:22px 22px 24px; border-right:1px solid var(--border);}
+  .step:last-child{border-right:0;}
+  .step .sn{font-size:11px; color:var(--blue-bright); font-weight:700;}
+  .step h3{font-size:15px; font-weight:700; margin:8px 0 8px; color:var(--text);}
+  .step p{font-size:12.5px; color:var(--muted-2); line-height:1.6;}
+  @media (max-width:900px){ .method-grid{grid-template-columns:1fr 1fr;} .step:nth-child(2){border-right:0;} .step:nth-child(-n+2){border-bottom:1px solid var(--border);} }
+  @media (max-width:520px){ .method-grid{grid-template-columns:1fr;} .step{border-right:0; border-bottom:1px solid var(--border);} .step:last-child{border-bottom:0;} }
+
+
+  /* HERO STATS */
+  .stats{
+    margin-top:56px; display:grid; grid-template-columns:repeat(4,minmax(110px,1fr)); gap:0;
+    border:1px solid var(--border); background:rgba(11,15,26,.7); max-width:640px; width:100%;
+    opacity:0; animation:fadeIn .6s ease forwards; animation-delay:1.7s;
+  }
+  .stat{padding:16px 10px; border-right:1px solid var(--border); text-align:center;}
+  .stat:last-child{border-right:0;}
+  .stat b{display:block; font-size:26px; color:var(--blue-bright); line-height:1.1;}
+  .stat span{display:block; margin-top:6px; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted-2);}
+  @media (max-width:520px){
+    .stats{grid-template-columns:1fr 1fr; margin-top:40px;}
+    .stat:nth-child(2){border-right:0;} .stat:nth-child(-n+2){border-bottom:1px solid var(--border);}
+  }
+
+  /* COVERAGE TOGGLE (small screens) */
+  .cov-toggle{display:none; font:inherit; font-size:13px; color:var(--blue-bright); background:var(--panel); border:1px solid var(--border-bright); padding:12px 16px; width:100%; cursor:pointer; text-align:left;}
+  .cov-toggle:hover{border-color:var(--blue);}
+  @media (max-width:700px){
+    .cov-toggle{display:block; margin-bottom:26px;}
+    #coverage .tac-grid{display:none;}
+    #coverage .tac-grid.open{display:grid;}
+  }
+
   /* ATT&CK COVERAGE */
   .cov-intro{font-size:13px; color:var(--muted-2); max-width:680px; margin:-20px 0 34px;}
   .tac-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:34px 28px;}
@@ -279,7 +318,7 @@
   /* CONTACT */
   .contact-center{max-width:600px; margin:0 auto; text-align:center;}
   .contact-center p{color:var(--muted-2); font-size:14px; margin:0 auto;}
-  .contact-icons{display:flex; justify-content:center; gap:22px; margin-top:38px;}
+  .contact-icons{display:flex; justify-content:center; gap:34px; margin-top:38px; padding-bottom:34px;}
   .icon-btn{
     width:54px; height:54px; border:1px solid var(--border); border-radius:50%;
     display:flex; align-items:center; justify-content:center;
@@ -291,17 +330,9 @@
   .icon-btn:hover svg{fill:var(--blue-bright); color:var(--blue-bright);}
   .icon-btn .tip{
     position:absolute; bottom:-28px; left:50%; transform:translateX(-50%);
-    font-size:10.5px; color:var(--muted); opacity:0; transition:opacity .2s; white-space:nowrap;
+    font-size:11.5px; color:var(--muted-2); opacity:1; white-space:nowrap;
   }
-  .icon-btn:hover .tip{opacity:1;}
-
-  .toast{
-    position:fixed; bottom:34px; left:50%; transform:translateX(-50%) translateY(16px);
-    background:var(--blue); color:#04101f; font-weight:700;
-    padding:11px 20px; border-radius:6px; font-size:12.5px;
-    opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; z-index:200;
-  }
-  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+  .icon-btn:hover .tip{color:var(--blue-bright);}
 
   footer{
     position:relative; z-index:1;
@@ -337,24 +368,25 @@
 
   @media (prefers-reduced-motion: reduce){
     *{animation:none !important; transition:none !important;}
-    .coord, .hero h1, .hero-sub, .hero-cta, .scroll-hint{opacity:1;}
+    .coord, .hero h1, .hero-sub, .hero-cta, .scroll-hint, .stats{opacity:1;}
     .reveal{opacity:1; transform:none;}
   }
 
   ::selection{background:var(--blue); color:#04101f;}
   a:focus-visible, button:focus-visible{outline:2px solid var(--blue-bright); outline-offset:3px;}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Alisson", "url": "https://securityz0.com/", "jobTitle": "Blue Team analyst candidate", "knowsAbout": ["Digital forensics", "Incident response", "Threat hunting", "Security operations"], "sameAs": ["https://github.com/securityz0", "https://www.linkedin.com/in/alisson-port0/"]}</script>
 </head>
 <body>
 
 <nav>
   <div class="nav-logo">securityz0<span>@portfolio</span></div>
   <div class="nav-links">
+    <a href="#case-studies">./case-studies</a>
+    <a href="#coverage">./coverage</a>
     <a href="#about">./about</a>
     <a href="#focus">./focus</a>
     <a href="#certs">./certs</a>
-    <a href="#case-studies">./case-studies</a>
-    <a href="#coverage">./coverage</a>
     <a href="#contact">./contact</a>
   </div>
 </nav>
@@ -376,86 +408,14 @@
     <a class="btn" href="#case-studies">./case-studies</a>
   </div>
 
+  <div class="stats" id="heroStats" aria-label="Portfolio at a glance">
+    <div class="stat"><b data-s="cases">11</b><span>Investigations</span></div>
+    <div class="stat"><b data-s="tech">35</b><span>ATT&amp;CK techniques</span></div>
+    <div class="stat"><b data-s="tactics">12</b><span>Tactics covered</span></div>
+    <div class="stat"><b data-s="alerts">3</b><span>SOC alert cases</span></div>
+  </div>
+
   <div class="scroll-hint">scroll</div>
-</section>
-
-<section id="about" class="reveal">
-  <div class="label">about</div>
-  <div class="about-grid">
-    <div class="terminal">
-      <div class="terminal-bar">
-        <div class="dot"></div><div class="dot"></div><div class="dot b"></div>
-        <span>about.md</span>
-      </div>
-      <div class="terminal-body">
-        <p class="prompt">cat about.md</p>
-        <p>
-          I'm a Blue Team security enthusiast focused on Digital Forensics &amp; Incident Response (DFIR),
-          Threat Hunting, and Security Operations.
-        </p>
-        <p>
-          I enjoy investigating real-world attack scenarios, building home lab environments, and
-          documenting practical security investigations — while continuously expanding my understanding
-          of modern detection and response.
-        </p>
-        <p class="quote">Facts over assumptions. Evidence over guesses.</p>
-      </div>
-    </div>
-
-    <div class="facts">
-      <div class="fact">
-        <div class="k">Status</div>
-        <div class="v"><span class="status-dot"></span>Open to Blue Team / SOC / DFIR opportunities</div>
-      </div>
-      <div class="fact">
-        <div class="k">Focus</div>
-        <div class="v">DFIR &amp; Threat Hunting</div>
-      </div>
-      <div class="fact">
-        <div class="k">Interest</div>
-        <div class="v">Threat Hunting / Home Lab R&amp;D</div>
-      </div>
-      <div class="fact">
-        <div class="k">Core</div>
-        <div class="v">Security Operations</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="focus" class="reveal">
-  <div class="label">focus</div>
-  <h2 class="section-title">What I actually do.</h2>
-  <div class="line-list">
-    <div class="flow-line">
-      <span class="fcode">DF-01</span>
-      <span class="ftitle">DFIR</span>
-      <span class="ftags">Memory Forensics &middot; Disk Imaging &middot; Timeline Reconstruction &middot; Artifact Analysis</span>
-    </div>
-    <div class="flow-line">
-      <span class="fcode">TH-02</span>
-      <span class="ftitle">Threat Hunting</span>
-      <span class="ftags">Hypothesis-Driven Hunting &middot; ATT&amp;CK Mapping &middot; Anomaly Detection</span>
-    </div>
-    <div class="flow-line">
-      <span class="fcode">SO-03</span>
-      <span class="ftitle">Security Operations</span>
-      <span class="ftags">Alert Triage &middot; Incident Response Workflows &middot; Chain of Custody</span>
-    </div>
-  </div>
-</section>
-
-<section id="certs" class="reveal">
-  <div class="label">certifications</div>
-  <h2 class="section-title">Verified credentials.</h2>
-  <div class="line-list">
-    <a class="cert-line" href="https://assets.tryhackme.com/certification-certificate/69e8c32d4f7a1d3ec54f9e17.pdf" target="_blank" rel="noopener">
-      <span class="ftitle">Security Analyst Level 1 (SAL1)</span>
-      <span class="ftags">TryHackMe &middot; Issued Apr 2026</span>
-      <span class="verify-link">verify ↗</span>
-    </a>
-    <!-- Add more certifications by copying the block above -->
-  </div>
 </section>
 
 <section id="case-studies" class="reveal">
@@ -569,7 +529,8 @@
   <div class="label">attack coverage</div>
   <h2 class="section-title">Techniques observed.</h2>
   <p class="cov-intro">35 MITRE ATT&amp;CK techniques tagged across the 11 write-ups, grouped by primary tactic. The number is how many cases observed it. Click one to filter the case list.</p>
-  <div class="tac-grid">
+  <button class="cov-toggle" type="button" id="covToggle" aria-expanded="false" aria-controls="tacGrid">+ Show technique map</button>
+  <div class="tac-grid" id="tacGrid">
     <div class="tac"><h3>Initial Access</h3><button class="tq" type="button" data-t="t1078" data-n="3" title="Valid Accounts: cases 003, 008, 011"><span class="tid">T1078</span><span class="tn">Valid Accounts</span><span class="tc">3</span></button><button class="tq" type="button" data-t="t1566" data-n="3" title="Phishing: cases 001, 009, 010"><span class="tid">T1566</span><span class="tn">Phishing</span><span class="tc">3</span></button><button class="tq" type="button" data-t="t1133" data-n="1" title="External Remote Services: cases 008"><span class="tid">T1133</span><span class="tn">External Remote Services</span><span class="tc">1</span></button><button class="tq" type="button" data-t="t1190" data-n="1" title="Exploit Public-Facing Application: cases 005"><span class="tid">T1190</span><span class="tn">Exploit Public-Facing Application</span><span class="tc">1</span></button><button class="tq" type="button" data-t="t1200" data-n="1" title="Hardware Additions: cases 007"><span class="tid">T1200</span><span class="tn">Hardware Additions</span><span class="tc">1</span></button></div>
     <div class="tac"><h3>Execution</h3><button class="tq" type="button" data-t="t1059" data-n="6" title="Command and Scripting Interpreter: cases 001, 002, 005, 007, 009, 010"><span class="tid">T1059</span><span class="tn">Command and Scripting Interpreter</span><span class="tc">6</span></button><button class="tq" type="button" data-t="t1204" data-n="5" title="User Execution: cases 002, 006, 007, 009, 010"><span class="tid">T1204</span><span class="tn">User Execution</span><span class="tc">5</span></button></div>
     <div class="tac"><h3>Persistence</h3><button class="tq" type="button" data-t="t1136" data-n="3" title="Create Account: cases 002, 010, 011"><span class="tid">T1136</span><span class="tn">Create Account</span><span class="tc">3</span></button><button class="tq" type="button" data-t="t1098" data-n="1" title="Account Manipulation: cases 011"><span class="tid">T1098</span><span class="tn">Account Manipulation</span><span class="tc">1</span></button><button class="tq" type="button" data-t="t1176" data-n="1" title="Browser Extensions: cases 007"><span class="tid">T1176</span><span class="tn">Browser Extensions</span><span class="tc">1</span></button><button class="tq" type="button" data-t="t1505" data-n="1" title="Server Software Component: cases 005"><span class="tid">T1505</span><span class="tn">Server Software Component</span><span class="tc">1</span></button><button class="tq" type="button" data-t="t1546" data-n="1" title="Event Triggered Execution: cases 001"><span class="tid">T1546</span><span class="tn">Event Triggered Execution</span><span class="tc">1</span></button><button class="tq" type="button" data-t="t1547" data-n="1" title="Boot or Logon Autostart Execution: cases 007"><span class="tid">T1547</span><span class="tn">Boot or Logon Autostart Execution</span><span class="tc">1</span></button></div>
@@ -582,6 +543,95 @@
     <div class="tac"><h3>Command and Control</h3><button class="tq" type="button" data-t="t1105" data-n="3" title="Ingress Tool Transfer: cases 002, 006, 009"><span class="tid">T1105</span><span class="tn">Ingress Tool Transfer</span><span class="tc">3</span></button><button class="tq" type="button" data-t="t1071" data-n="1" title="Application Layer Protocol: cases 008"><span class="tid">T1071</span><span class="tn">Application Layer Protocol</span><span class="tc">1</span></button></div>
     <div class="tac"><h3>Exfiltration</h3><button class="tq" type="button" data-t="t1041" data-n="2" title="Exfiltration Over C2 Channel: cases 007, 008"><span class="tid">T1041</span><span class="tn">Exfiltration Over C2 Channel</span><span class="tc">2</span></button><button class="tq" type="button" data-t="t1052" data-n="1" title="Exfiltration Over Physical Medium: cases 004"><span class="tid">T1052</span><span class="tn">Exfiltration Over Physical Medium</span><span class="tc">1</span></button></div>
     <div class="tac"><h3>Impact</h3><button class="tq" type="button" data-t="t1486" data-n="1" title="Data Encrypted for Impact: cases 006"><span class="tid">T1486</span><span class="tn">Data Encrypted for Impact</span><span class="tc">1</span></button><button class="tq" type="button" data-t="t1531" data-n="1" title="Account Access Removal: cases 011"><span class="tid">T1531</span><span class="tn">Account Access Removal</span><span class="tc">1</span></button></div>
+  </div>
+</section>
+
+<section id="about" class="reveal">
+  <div class="label">about</div>
+  <div class="about-grid">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot"></div><div class="dot"></div><div class="dot b"></div>
+        <span>about.md</span>
+      </div>
+      <div class="terminal-body">
+        <p class="prompt">cat about.md</p>
+        <p>
+          I'm a Blue Team analyst candidate focused on Digital Forensics &amp; Incident Response (DFIR),
+          Threat Hunting, and Security Operations.
+        </p>
+        <p>
+          I enjoy investigating attack scenarios and
+          documenting practical security investigations — while continuously expanding my understanding
+          of modern detection and response.
+        </p>
+        <p class="quote">Facts over assumptions. Evidence over guesses.</p>
+      </div>
+    </div>
+
+    <div class="facts">
+      <div class="fact">
+        <div class="k">Status</div>
+        <div class="v"><span class="status-dot"></span>Open to Blue Team / SOC / DFIR opportunities</div>
+      </div>
+      <div class="fact">
+        <div class="k">Focus</div>
+        <div class="v">DFIR &amp; Threat Hunting</div>
+      </div>
+      <div class="fact">
+        <div class="k">Interest</div>
+        <div class="v">Threat Hunting</div>
+      </div>
+      <div class="fact">
+        <div class="k">Core</div>
+        <div class="v">Security Operations</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="focus" class="reveal">
+  <div class="label">focus</div>
+  <h2 class="section-title">What I actually do.</h2>
+  <div class="line-list">
+    <div class="flow-line">
+      <span class="fcode">DF-01</span>
+      <span class="ftitle">DFIR</span>
+      <span class="ftags">Memory Forensics &middot; Disk Imaging &middot; Timeline Reconstruction &middot; Artifact Analysis</span>
+    </div>
+    <div class="flow-line">
+      <span class="fcode">TH-02</span>
+      <span class="ftitle">Threat Hunting</span>
+      <span class="ftags">Hypothesis-Driven Hunting &middot; ATT&amp;CK Mapping &middot; Anomaly Detection</span>
+    </div>
+    <div class="flow-line">
+      <span class="fcode">SO-03</span>
+      <span class="ftitle">Security Operations</span>
+      <span class="ftags">Alert Triage &middot; Incident Response Workflows &middot; Chain of Custody</span>
+    </div>
+  </div>
+
+  <div class="method">
+    <div class="mlabel">// how every case is built</div>
+    <div class="method-grid">
+      <div class="step"><span class="sn">01</span><h3>Start at the alert</h3><p>Begin at the alert or first indicator, then follow the account, host or IP to the next event.</p></div>
+      <div class="step"><span class="sn">02</span><h3>Evidence</h3><p>Every artifact listed with its source and why it mattered.</p></div>
+      <div class="step"><span class="sn">03</span><h3>Timeline</h3><p>Events in order: time, host, user, event and source.</p></div>
+      <div class="step"><span class="sn">04</span><h3>Findings</h3><p>Worded to match what the evidence shows, then mapped to MITRE ATT&amp;CK.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="certs" class="reveal">
+  <div class="label">certifications</div>
+  <h2 class="section-title">Verified credentials.</h2>
+  <div class="line-list">
+    <a class="cert-line" href="https://assets.tryhackme.com/certification-certificate/69e8c32d4f7a1d3ec54f9e17.pdf" target="_blank" rel="noopener">
+      <span class="ftitle">Security Analyst Level 1 (SAL1)</span>
+      <span class="ftags">TryHackMe &middot; Issued Apr 2026</span>
+      <span class="verify-link">verify ↗</span>
+    </a>
+    <!-- Add more certifications by copying the block above -->
   </div>
 </section>
 
@@ -605,35 +655,17 @@
         <span class="tip">GitHub</span>
       </a>
 
-      <a class="icon-btn" href="https://app.letsdefend.io/user/alissonsec" target="_blank" rel="noopener" aria-label="LetsDefend Profile">
+      <a class="icon-btn" href="https://app.letsdefend.io/user/securityx0" target="_blank" rel="noopener" aria-label="LetsDefend Profile">
         <svg viewBox="0 0 1680.066402 1227.822314" xmlns="http://www.w3.org/2000/svg"> <g transform="translate(-193.996861,1625.930597) scale(0.100000,-0.100000)" fill="currentColor" stroke="none"> <path d="M9725 15484 c-335 -426 -634 -802 -663 -834 -40 -44 -66 -64 -108 -79 -62 -24 -132 -26 -185 -7 -29 10 -793 471 -1856 1120 -51 31 -96 56 -100 56 -4 0 -82 -240 -172 -533 -374 -1217 -436 -1414 -458 -1450 -47 -75 -170 -135 -251 -123 -32 5 -349 35 -862 81 -352 32 -714 66 -859 81 -85 8 -157 12 -161 7 -3 -4 13 -181 36 -393 95 -860 144 -1322 144 -1363 0 -70 -28 -136 -80 -187 -38 -37 -76 -58 -215 -117 -94 -40 -343 -147 -555 -239 -212 -91 -430 -185 -485 -209 -515 -220 -882 -381 -894 -392 -3 -2 270 -279 605 -616 413 -414 617 -625 630 -652 10 -23 20 -71 22 -112 3 -60 0 -80 -20 -125 -27 -59 27 -7 -871 -822 l-427 -387 68 -52 c38 -29 399 -307 803 -619 544 -420 741 -578 761 -609 15 -23 32 -66 38 -96 11 -52 3 -95 -179 -1006 -104 -523 -188 -953 -186 -956 4 -3 189 12 760 64 88 8 315 28 505 45 190 17 469 42 620 55 151 14 317 29 369 33 l94 8 39 -33 c235 -196 641 -412 923 -489 179 -50 398 -43 580 17 129 43 230 100 395 224 426 319 773 489 1025 502 93 5 107 3 193 -26 346 -116 850 -475 1452 -1034 l145 -135 98 92 c466 436 885 763 1213 949 100 57 271 130 343 147 245 58 668 -126 1189 -517 194 -145 324 -206 514 -239 123 -21 301 -15 417 15 261 68 657 273 905 469 l74 58 88 -8 c49 -4 215 -19 369 -32 154 -14 510 -46 790 -71 281 -25 637 -57 793 -71 155 -14 289 -24 296 -22 10 2 -31 223 -176 943 -207 1032 -203 1004 -150 1098 33 59 -17 19 902 727 780 601 730 562 730 570 0 4 -89 88 -197 186 -109 99 -390 354 -625 567 -235 213 -435 399 -446 415 -49 69 -58 187 -22 269 17 39 139 167 632 660 337 337 609 615 606 619 -4 3 -62 30 -130 59 -68 29 -292 126 -498 215 -606 262 -1102 476 -1293 558 -192 83 -233 109 -273 178 -36 61 -40 134 -20 319 23 206 48 438 101 930 24 231 49 458 55 504 5 47 9 86 7 87 -1 1 -117 7 -257 13 -140 7 -275 14 -300 16 -25 2 -155 9 -290 15 -135 6 -324 15 -420 20 -96 5 -272 14 -390 20 -239 12 -284 20 -340 55 -63 40 -88 83 -185 327 -52 128 -206 516 -344 861 -138 346 -253 633 -256 637 -3 5 -99 -48 -213 -117 -1325 -807 -1689 -1026 -1724 -1039 -83 -29 -199 -5 -263 53 -17 16 -317 391 -668 836 -351 444 -641 807 -645 806 -4 0 -281 -349 -617 -775z m1022 -794 c215 -273 417 -520 450 -551 75 -69 153 -121 249 -165 221 -103 497 -111 723 -22 87 34 82 31 461 262 162 98 431 261 596 362 l302 182 206 -517 c121 -303 225 -548 252 -594 52 -91 172 -220 259 -282 162 -115 308 -162 545 -175 91 -5 206 -12 255 -15 103 -6 434 -22 610 -30 66 -3 150 -8 187 -11 66 -6 67 -6 63 -32 -3 -15 -23 -196 -45 -402 -22 -206 -44 -414 -50 -461 -42 -353 43 -631 257 -842 132 -130 165 -148 643 -354 184 -80 403 -174 485 -210 83 -36 193 -83 245 -105 52 -22 97 -42 99 -44 3 -3 -126 -136 -286 -297 -342 -344 -386 -403 -447 -596 -52 -164 -54 -379 -5 -545 27 -92 105 -241 166 -317 26 -33 178 -178 338 -322 159 -144 317 -288 352 -319 l62 -58 -498 -384 c-301 -233 -522 -411 -560 -452 -107 -114 -182 -249 -223 -404 -19 -71 -22 -109 -22 -230 1 -143 3 -152 105 -657 l105 -513 -26 0 c-14 0 -97 7 -185 14 -668 58 -790 69 -793 71 -2 2 24 58 57 126 71 149 105 243 134 369 29 132 32 510 4 670 -166 946 -814 1893 -1692 2474 -405 268 -726 401 -1152 478 -114 20 -158 23 -408 22 -259 0 -291 -2 -425 -27 -463 -84 -880 -278 -1266 -588 -147 -119 -331 -299 -438 -429 -43 -52 -82 -98 -85 -103 -4 -4 -44 37 -90 92 -45 55 -151 167 -236 249 -438 427 -934 685 -1505 783 -146 26 -499 36 -650 20 -466 -50 -877 -208 -1330 -511 -779 -521 -1397 -1368 -1615 -2215 -109 -427 -105 -829 14 -1128 17 -42 54 -122 81 -178 28 -56 50 -102 48 -104 -3 -2 -312 -29 -803 -71 -93 -8 -177 -13 -186 -12 -13 3 -1 76 89 518 98 488 104 522 105 645 0 87 -4 153 -15 200 -38 166 -118 319 -231 441 -32 35 -272 228 -552 443 -272 210 -496 385 -499 389 -2 4 114 113 257 242 479 432 530 487 603 645 128 277 114 611 -36 866 -54 91 -84 125 -374 416 -154 155 -278 284 -275 286 2 3 99 45 214 95 819 352 1014 438 1077 475 86 51 214 169 273 251 107 151 164 316 172 496 5 116 2 154 -72 827 -14 122 -25 228 -25 235 0 15 -25 17 720 -52 300 -28 466 -39 510 -35 89 9 216 39 291 70 209 84 418 289 502 490 23 55 106 319 297 945 40 129 75 240 79 247 4 8 218 -117 621 -363 338 -205 649 -388 690 -405 124 -52 243 -72 390 -65 244 11 428 86 602 245 30 27 234 277 453 555 220 278 402 502 406 498 3 -4 181 -230 396 -502z m-2452 -5540 c627 -70 1204 -429 1597 -995 82 -117 105 -159 274 -496 85 -168 160 -314 168 -324 12 -17 28 10 169 291 246 490 337 625 587 874 374 374 785 584 1263 645 363 46 736 -22 1097 -201 803 -400 1517 -1286 1707 -2122 24 -103 27 -139 27 -297 1 -177 0 -182 -31 -272 -82 -234 -213 -434 -410 -623 -163 -157 -326 -265 -561 -373 -303 -140 -392 -132 -635 51 -476 359 -908 571 -1268 622 -96 14 -268 14 -356 0 -273 -43 -679 -253 -1108 -573 l-99 -74 -81 28 c-204 71 -465 77 -653 14 l-43 -14 -153 109 c-353 253 -652 412 -906 483 -308 87 -668 27 -1083 -182 -212 -106 -399 -223 -627 -392 -145 -107 -187 -133 -243 -150 -98 -30 -173 -23 -307 29 -521 205 -893 553 -1070 1003 -64 162 -66 431 -5 669 130 509 438 1023 875 1460 370 371 780 632 1165 743 88 25 280 63 360 70 87 8 265 6 350 -3z"/> <path d="M7985 8294 c-409 -72 -715 -325 -789 -651 -9 -42 -16 -116 -16 -177 l0 -106 330 0 330 0 0 74 c0 89 13 109 98 154 118 63 289 80 435 43 88 -23 124 -40 172 -82 34 -31 35 -32 35 -110 l0 -79 331 0 332 0 -5 143 c-5 122 -9 152 -32 215 -40 106 -89 184 -170 269 -155 164 -352 264 -605 307 -116 20 -335 20 -446 0z"/> <path d="M12257 8295 c-233 -39 -445 -143 -589 -289 -155 -157 -218 -307 -221 -531 l-2 -110 330 0 330 0 3 77 c3 77 3 77 44 112 79 68 215 102 366 93 139 -9 237 -44 301 -107 29 -30 31 -36 31 -106 l0 -74 330 0 330 0 0 94 c0 227 -66 392 -220 547 -152 155 -347 251 -594 294 -107 18 -329 18 -439 0z"/> <path d="M8320 4919 c-272 -31 -504 -173 -571 -349 -16 -41 -19 -76 -19 -200 0 -184 16 -238 92 -312 82 -80 78 -79 654 -76 564 3 537 0 621 86 62 64 83 129 83 260 0 135 -13 212 -45 278 -79 162 -299 283 -568 313 -107 12 -139 12 -247 0z"/> <path d="M12106 4920 c-122 -15 -209 -41 -313 -92 -118 -57 -199 -128 -248 -218 l-30 -55 0 -185 0 -185 31 -55 c39 -69 111 -126 179 -141 33 -7 213 -9 540 -7 l490 3 53 30 c68 37 126 115 143 192 9 40 10 91 3 196 -8 123 -13 149 -36 197 -70 142 -250 259 -468 304 -97 19 -256 27 -344 16z"/> </g> </svg>
         <span class="tip">LetsDefend</span>
       </a>
-
-      <button class="icon-btn" type="button" onclick="copyEmail()" aria-label="Copy email address">
-        <svg viewBox="0 0 24 24"><path d="M2 4h20v16H2V4zm2 2.24v.01L12 13l8-6.75V6H4zm16 2.24l-7.4 6.48a1 1 0 01-1.2 0L4 8.24V18h16V8.24z"/></svg>
-        <span class="tip">Copy email</span>
-      </button>
     </div>
   </div>
 </section>
 
-<div class="toast" id="toast">Email copied to clipboard</div>
-
-<script>
-  function copyEmail(){
-    var email = "youremail@example.com";
-    navigator.clipboard.writeText(email).then(function(){
-      var toast = document.getElementById('toast');
-      toast.classList.add('show');
-      setTimeout(function(){ toast.classList.remove('show'); }, 2200);
-    });
-  }
-</script>
-
 <footer>
   <div><span class="brand">securityz0</span> // case.log — TRUTH IN ARTIFACTS. CLARITY IN REPORTS.</div>
-  <div>&copy; 2026 Alisson</div>
+  <div><a href="feed.xml" class="brand">RSS</a> &nbsp;&middot;&nbsp; <a href="#hero" class="brand">back to top &uarr;</a> &nbsp;&middot;&nbsp; &copy; 2026 Alisson</div>
 </footer>
 
 <script>
@@ -715,6 +747,24 @@
         input.dispatchEvent(new Event('input'));
         document.getElementById('caseSearch').scrollIntoView({behavior:'smooth',block:'center'});
       });
+    });
+  })();
+
+  // Hero stats counted from the page, coverage toggle on small screens
+  (function(){
+    function set(k,v){var e=document.querySelector('[data-s="'+k+'"]'); if(e) e.textContent=v;}
+    set('cases',document.querySelectorAll('.case-row').length);
+    set('tech',document.querySelectorAll('.tq').length);
+    set('tactics',document.querySelectorAll('.tac').length);
+    set('alerts',document.querySelectorAll('.case-row[data-type="alert"]').length);
+    var t=document.getElementById('covToggle'), g=document.getElementById('tacGrid');
+    t.addEventListener('click',function(){
+      var o=g.classList.toggle('open');
+      t.setAttribute('aria-expanded',o?'true':'false');
+      t.textContent=(o?'− Hide':'+ Show')+' technique map';
+    });
+    document.querySelectorAll('.tq').forEach(function(b){
+      b.addEventListener('click',function(){ if(window.innerWidth<=700){ g.classList.remove('open'); t.setAttribute('aria-expanded','false'); t.textContent='+ Show technique map'; } });
     });
   })();
 </script>

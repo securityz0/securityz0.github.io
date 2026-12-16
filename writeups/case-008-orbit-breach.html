@@ -16,10 +16,14 @@
 <meta name="twitter:title" content="Orbit Breach: Satellite Ground Station Compromise | LetsDefend Orbit Breach Challenge Write-up | Alisson">
 <meta name="twitter:description" content="LetsDefend Orbit Breach challenge write-up. Network forensics case study: reconstructing a VPN-to-satellite-command intrusion chain from a single PCAP capture, including a parallel decoy session.">
 <meta name="twitter:image" content="https://securityz0.com/og.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../favicon/favicon-180.png">
+<link rel="shortcut icon" href="../favicon/favicon.ico">
 <style>
   :root{
     --bg:#05070d; --panel:#0b0f1a; --panel-2:#0e1420; --border:#1c2536; --border-bright:#2b3a52;
-    --blue:#3b82f6; --blue-bright:#7cb2ff; --text:#e6ecf5; --muted:#65728a; --muted-2:#8a97ad;
+    --blue:#3b82f6; --blue-bright:#7cb2ff; --text:#e6ecf5; --muted:#7584a0; --muted-2:#8a97ad;
     --mono: 'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
@@ -90,7 +94,35 @@
     tr{padding:12px; border-bottom:1px solid var(--border);}
     td::before{content:attr(data-label); display:block; font-size:10px; text-transform:uppercase; color:var(--muted); margin-bottom:3px;}
   }
+
+  .more{margin-top:70px; border-top:1px solid var(--border); padding-top:26px;}
+  .more h2{margin-top:0;}
+  .rel{display:flex; flex-direction:column; border:1px solid var(--border); background:var(--panel); margin-bottom:26px;}
+  .rel a{display:grid; grid-template-columns:40px 1fr auto; gap:14px; align-items:baseline; padding:13px 16px; border-bottom:1px solid var(--border); transition:background .2s;}
+  .rel a:last-child{border-bottom:0;}
+  .rel a:hover{background:rgba(59,130,246,.08);}
+  .rel .n{font-size:12px; color:var(--blue-bright); font-weight:700;}
+  .rel .t{font-size:13.5px; color:var(--text);}
+  .rel .s{font-size:11px; color:var(--muted);}
+  .pn{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;}
+  .pn a{flex:1; min-width:220px; border:1px solid var(--border); background:var(--panel); padding:14px 16px; font-size:13px; color:var(--text); transition:border-color .2s;}
+  .pn a:hover{border-color:var(--blue);}
+  .pn small{display:block; font-size:11px; color:var(--blue-bright); margin-bottom:4px;}
+  .pn .next{text-align:right;}
+  @media (max-width:600px){ .rel a{grid-template-columns:34px 1fr;} .rel .s{grid-column:2;} }
+
+  /* SIDE TOC (wide screens) */
+  .side-toc{display:none;}
+  @media (min-width:1360px){
+    .side-toc{display:block; position:fixed; top:90px; left:calc(50% - 440px - 250px); width:210px; z-index:2; max-height:calc(100vh - 140px); overflow:auto;}
+    .side-toc .k{font-size:10.5px; text-transform:uppercase; letter-spacing:.14em; color:var(--muted); display:block; margin-bottom:12px;}
+    .side-toc a{display:block; font-size:12px; color:var(--muted); padding:5px 0 5px 12px; border-left:1px solid var(--border); transition:color .2s, border-color .2s;}
+    .side-toc a:hover{color:var(--text);}
+    .side-toc a.on{color:var(--blue-bright); border-left-color:var(--blue-bright);}
+    .toc{display:none;}
+  }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Orbit Breach: Satellite Ground Station Compromise | LetsDefend Orbit Breach Challenge Write-up | Alisson", "description": "LetsDefend Orbit Breach challenge write-up. Network forensics case study: reconstructing a VPN-to-satellite-command intrusion chain from a single PCAP capture, including a parallel decoy session.", "url": "https://securityz0.com/writeups/case-008-orbit-breach.html", "image": "https://securityz0.com/og.png", "inLanguage": "en", "author": {"@type": "Person", "name": "Alisson", "url": "https://securityz0.com/", "sameAs": ["https://github.com/securityz0", "https://www.linkedin.com/in/alisson-port0/"]}, "about": "LetsDefend DFIR / Blue Team investigation"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -282,11 +314,39 @@
     <div class="note-line">Compared JA3 fingerprints between the two parallel C2 channels to confirm the second session was an unrelated decoy chain, not a second stage of the same intrusion.</div>
   </div>
 
+  <div class="more">
+    <h2>Related cases</h2>
+    <div class="rel"><a href="case-011-aws-persistence.html"><span class="n">011</span><span class="t">AWS PerSEStence: Compromised IAM User, SES Abuse and Admin Backdoor</span><span class="s">T1078, T1562</span></a><a href="case-003-golden-ticket.html"><span class="n">003</span><span class="t">Golden Ticket</span><span class="s">T1021, T1078</span></a><a href="case-001-win-forensics.html"><span class="n">001</span><span class="t">Windows Endpoint Compromise Forensics</span><span class="s">T1021, T1070</span></a></div>
+    <div class="pn"><a class="prev" href="case-007-tabflow-extension.html"><small>&larr; previous &middot; 007</small>TabFlow Pro Malicious Extension</a><a class="next" href="case-009-qakbot-phishing.html"><small>next &middot; 009 &rarr;</small>Qakbot Phishing: Macro Execution and Host Reconnaissance</a></div>
+  </div>
+
   <footer>
     <div>case.log &mdash; TRUTH IN ARTIFACTS. CLARITY IN REPORTS.</div>
     <div><a class="back" href="../index.html#case-studies">&larr; back to portfolio</a></div>
   </footer>
 
 </div>
+<script>
+/* side-toc */
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if(!links.length) return;
+  var nav=document.createElement('nav'); nav.className='side-toc'; nav.setAttribute('aria-label','Table of contents');
+  nav.innerHTML='<span class="k">Contents</span>';
+  var map={};
+  links.forEach(function(a){
+    var c=document.createElement('a'); c.href=a.getAttribute('href'); c.textContent=a.textContent;
+    nav.appendChild(c); map[a.getAttribute('href').slice(1)]=c;
+  });
+  document.body.appendChild(nav);
+  var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);
+  function update(){
+    var cur=heads[0], y=window.scrollY+140;
+    heads.forEach(function(h){ if(h.getBoundingClientRect().top+window.scrollY<=y) cur=h; });
+    Object.keys(map).forEach(function(id){ map[id].classList.toggle('on', cur && id===cur.id); });
+  }
+  window.addEventListener('scroll',update,{passive:true}); window.addEventListener('resize',update); update();
+})();
+</script>
 </body>
 </html>
