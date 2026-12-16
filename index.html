@@ -271,7 +271,7 @@
   .all-cases summary::-webkit-details-marker{display:none;}
   .all-cases summary::after{content:"+"; font-size:20px; line-height:1;}
   .all-cases summary:hover{border-color:var(--blue);}
-  .all-cases[open] summary{display:none;}
+  .all-cases[open] summary::after{content:"\2212";}
 
   /* CASE LIST */
   .case-tools{display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-bottom:22px;}
