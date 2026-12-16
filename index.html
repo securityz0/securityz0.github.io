@@ -3,13 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio | Alisson</title>
-<meta name="description" content="Alisson — Blue Team, DFIR &amp; Threat Hunting portfolio.">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png">
-<link rel="shortcut icon" href="favicon.ico">
+<title>Alisson | Blue Team, DFIR &amp; Threat Hunting Portfolio</title>
+<meta name="description" content="Alisson, Blue Team analyst candidate. 11 published LetsDefend investigations: DFIR, threat hunting, memory and network forensics, malware and cloud CloudTrail analysis.">
+<link rel="canonical" href="https://securityz0.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="securityz0">
+<meta property="og:title" content="Alisson | Blue Team, DFIR &amp; Threat Hunting Portfolio">
+<meta property="og:description" content="Alisson, Blue Team analyst candidate. 11 published LetsDefend investigations: DFIR, threat hunting, memory and network forensics, malware and cloud CloudTrail analysis.">
+<meta property="og:url" content="https://securityz0.com/">
+<meta property="og:image" content="https://securityz0.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Alisson | Blue Team, DFIR &amp; Threat Hunting Portfolio">
+<meta name="twitter:description" content="Alisson, Blue Team analyst candidate. 11 published LetsDefend investigations: DFIR, threat hunting, memory and network forensics, malware and cloud CloudTrail analysis.">
+<meta name="twitter:image" content="https://securityz0.com/og.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon/favicon-180.png">
+<link rel="shortcut icon" href="favicon/favicon.ico">
 <style>
   :root{
     --bg:#05070d;
@@ -55,7 +65,7 @@
   }
 
   a{color:inherit; text-decoration:none;}
-  section{position:relative; z-index:1; padding:160px 6vw;}
+  section{position:relative; z-index:1; padding:110px 6vw;}
   .label{
     font-size:12px; letter-spacing:.18em; text-transform:uppercase;
     color:var(--blue-bright); display:flex; align-items:center; gap:10px; margin-bottom:28px;
@@ -191,19 +201,39 @@
   .cert-line .ftags{flex:1;}
   .verify-link{font-size:12px; color:var(--blue-bright); flex-shrink:0;}
 
-  .case-line{
-    display:flex; align-items:baseline; gap:24px; padding:22px 0;
-    border-bottom:1px solid var(--border); transition:padding-left .3s, border-color .3s;
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+
+  /* CASE LIST */
+  .case-tools{display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-bottom:22px;}
+  .search-wrap{flex:1; min-width:220px; display:flex; align-items:center; gap:10px; border:1px solid var(--border); background:var(--panel); padding:0 14px;}
+  .search-wrap:focus-within{border-color:var(--blue);}
+  .search-wrap::before{content:"$ grep"; color:var(--blue-bright); font-size:12px; flex-shrink:0;}
+  .search-wrap input{flex:1; background:transparent; border:0; outline:0; color:var(--text); font:inherit; font-size:13px; padding:12px 0; min-width:0;}
+  .search-wrap input::placeholder{color:var(--muted);}
+  .count{font-size:12px; color:var(--muted-2); flex-shrink:0;}
+  .chips{display:flex; gap:8px;}
+  .chip-btn{
+    font:inherit; font-size:12px; color:var(--muted-2); background:transparent;
+    border:1px solid var(--border); padding:9px 14px; cursor:pointer; transition:all .2s;
   }
-  a.case-line:hover{padding-left:14px; border-color:var(--blue-bright);}
-  .case-line .cat{font-size:11px; color:var(--muted); letter-spacing:.06em; width:120px; flex-shrink:0;}
-  .case-line .cat.c-th, .case-line .cat.c-dirsvc, .case-line .cat.c-ws,
-  .case-line .cat.c-cloud, .case-line .cat.c-ma, .case-line .cat.c-df, .case-line .cat.c-mf,
-  .case-line .cat.c-nf{color:var(--blue-bright); font-weight:700;}
-  .case-line .title{font-size:15px; color:var(--text); flex:1;}
-  .case-line.soon .title{color:var(--muted); font-style:italic;}
-  .case-line .tag-read{font-size:12px; color:var(--blue-bright); flex-shrink:0;}
-  .case-line .tag-soon{font-size:11px; color:var(--muted); flex-shrink:0;}
+  .chip-btn:hover{border-color:var(--blue); color:var(--blue-bright);}
+  .chip-btn[aria-pressed="true"]{border-color:var(--blue); color:var(--blue-bright); background:rgba(59,130,246,.08);}
+
+  .case-row{
+    display:grid; grid-template-columns:48px 1fr auto 18px; gap:20px; align-items:baseline;
+    padding:20px 0; border-bottom:1px solid var(--border);
+    transition:padding-left .3s, border-color .3s;
+  }
+  .case-row:hover{padding-left:14px; border-color:var(--blue-bright);}
+  .case-row .n{font-size:12px; color:var(--blue-bright); font-weight:700;}
+  .case-row .t{font-size:15px; color:var(--text);}
+  .case-row .m{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;}
+  .tag{font-size:11px; color:var(--muted-2); border:1px solid var(--border); padding:2px 8px; white-space:nowrap;}
+  .tag.ld{color:var(--blue-bright); border-color:rgba(59,130,246,.45);}
+  .case-row .go{font-size:13px; color:var(--blue-bright);}
+  .case-row[hidden]{display:none;}
+  .no-results{display:none; padding:28px 0; font-size:13px; color:var(--muted);}
+  .no-results.show{display:block;}
 
   .featured-line{padding-bottom:40px; margin-bottom:6px; border-bottom:1px solid var(--border-bright);}
   .featured-tag{
@@ -275,8 +305,10 @@
   }
   @media (max-width:520px){
     .featured-line{padding-bottom:26px;}
-    .case-line{flex-wrap:wrap; gap:6px;}
-    .case-line .cat{width:auto;}
+    .case-row{grid-template-columns:34px 1fr 16px; gap:6px 12px;}
+    .case-row .m{grid-column:2 / 3; grid-row:2; justify-content:flex-start;}
+    .case-row .go{grid-column:3; grid-row:1;}
+    .count{width:100%;}
     .cert-line{flex-wrap:wrap; gap:6px;}
     section{padding:90px 6vw;}
   }
@@ -314,9 +346,10 @@
   <h1 id="decryptName"><span id="decryptText"></span><span class="cursor">&nbsp;</span></h1>
 
   <p class="hero-sub">
-    <span class="role">Blue Team</span> security enthusiast focused on
+    <span class="role">Blue Team</span> analyst candidate focused on
     <span class="role">DFIR</span>, <span class="role">Threat Hunting</span> &amp;
     <span class="role">Security Operations</span>.
+    <br><a class="role" href="#case-studies">11 published LetsDefend investigations &darr;</a>
   </p>
 
   <div class="hero-cta">
@@ -328,7 +361,7 @@
 </section>
 
 <section id="about" class="reveal">
-  <div class="label"> // about</div>
+  <div class="label">about</div>
   <div class="about-grid">
     <div class="terminal">
       <div class="terminal-bar">
@@ -372,7 +405,7 @@
 </section>
 
 <section id="focus" class="reveal">
-  <div class="label"> // focus</div>
+  <div class="label">focus</div>
   <h2 class="section-title">What I actually do.</h2>
   <div class="line-list">
     <div class="flow-line">
@@ -394,7 +427,7 @@
 </section>
 
 <section id="certs" class="reveal">
-  <div class="label"> // certifications</div>
+  <div class="label">certifications</div>
   <h2 class="section-title">Verified credentials.</h2>
   <div class="line-list">
     <a class="cert-line" href="https://assets.tryhackme.com/certification-certificate/69e8c32d4f7a1d3ec54f9e17.pdf" target="_blank" rel="noopener">
@@ -407,86 +440,103 @@
 </section>
 
 <section id="case-studies" class="reveal">
-  <div class="label"> // case studies</div>
+  <div class="label">case studies</div>
   <h2 class="section-title">Recent investigations.</h2>
 
   <div class="featured-line">
-    <span class="featured-tag">Featured</span>
-    <h3>Windows Endpoint Compromise Forensics</h3>
+    <span class="featured-tag">Latest</span>
+    <h3>AWS PerSEStence: Compromised IAM User, SES Abuse and Admin Backdoor</h3>
     <p>
-      Reconstructed a complete intrusion chain involving a malicious phishing document, stager execution,
-      timestamp manipulation, persistence via Image File Execution Options, and RDP-based lateral movement.
+      CloudTrail analysis of a compromised IAM user: SES recon and enablement, a backdoor admin user,
+      access key deletion and attempts to blind logging.
     </p>
-    <a class="read-link" href="writeups/case-001-win-forensics.html">Read Case &rarr;</a>
+    <a class="read-link" href="writeups/case-011-aws-persistence.html">Read Case &rarr;</a>
   </div>
 
-  <div class="line-list top-border">
-    <a class="case-line" href="writeups/case-008-orbit-breach.html">
-      <span class="cat c-nf">NF-01</span>
-      <span class="title">Orbit Breach: Satellite Ground Station Compromise</span>
-      <span class="tag-read">Read case ↗</span>
-    </a>
-    <div class="case-line soon">
-      <span class="cat">Digital Forensics</span>
-      <span class="title">Linux Memory Forensics</span>
-      <span class="tag-soon">Coming soon</span>
+  <div class="case-tools">
+    <label class="search-wrap">
+      <span class="sr-only">Search investigations</span>
+      <input id="caseSearch" type="search" placeholder="alert, SOC268, malware, memory..." autocomplete="off">
+    </label>
+    <div class="chips" role="group" aria-label="Filter by type">
+      <button class="chip-btn" type="button" data-f="" aria-pressed="true">All</button>
+      <button class="chip-btn" type="button" data-f="alert" aria-pressed="false">Alerts</button>
+      <button class="chip-btn" type="button" data-f="challenge" aria-pressed="false">Challenges</button>
     </div>
-    <a class="case-line" href="writeups/case-002-threat-hunting.html">
-      <span class="cat c-th">TH-01</span>
-      <span class="title">Masqueraded Executable Intrusion</span>
-      <span class="tag-read">Read case ↗</span>
-    </a>
-    <a class="case-line" href="writeups/case-003-golden-ticket.html">
-      <span class="cat c-dirsvc">AD-01</span>
-      <span class="title">Golden Ticket</span>
-      <span class="tag-read">Read case ↗</span>
-    </a>
-    <a class="case-line" href="writeups/case-005-tomcat-rce.html">
-      <span class="cat c-ws">WS-01</span>
-      <span class="title">Apache Tomcat Serialized Payload RCE</span>
-      <span class="tag-read">Read case ↗</span>
-    </a>
-    <a class="case-line" href="writeups/case-007-tabflow-extension.html">
-      <span class="cat c-ma">MA-01</span>
-      <span class="title">TabFlow Pro Malicious Extension</span>
-      <span class="tag-read">Read case ↗</span>
-    </a>
-    <a class="case-line" href="writeups/case-009-qakbot-phishing.html">
-      <span class="cat c-ma">MA-02</span>
-      <span class="title">Qakbot Phishing: Macro Execution and Host Reconnaissance</span>
-      <span class="tag-read">Read case ↗</span>
-    </a>
-    <a class="case-line" href="writeups/case-010-fodhelper-uac-bypass.html">
-      <span class="cat c-ma">MA-03</span>
-      <span class="title">Fodhelper UAC Bypass: From Phishing Link to Rogue Admin Account</span>
-      <span class="tag-read">Read case ↗</span>
-    </a>
-    <a class="case-line" href="writeups/case-011-aws-persistence.html">
-      <span class="cat c-cloud">CL-01</span>
-      <span class="title">AWS PerSEStence: Compromised IAM User, SES Abuse and Admin Backdoor</span>
-      <span class="tag-read">Read case ↗</span>
-    </a>
-    <a class="case-line" href="writeups/case-004-usb-forensics.html">
-      <span class="cat c-df">DF-01</span>
-      <span class="title">USB Forensics</span>
-      <span class="tag-read">Read case ↗</span>
-    </a>
-    <div class="case-line soon">
-      <span class="cat">Persistence</span>
-      <span class="title">Sharpsist Windows Persistence Toolkit</span>
-      <span class="tag-soon">Coming soon</span>
-    </div>
-    <a class="case-line" href="writeups/case-006-windows-memory-forensics.html">
-      <span class="cat c-mf">MF-01</span>
-      <span class="title">Windows Memory Forensics</span>
-      <span class="tag-read">Read case ↗</span>
-    </a>
-    <div class="case-line soon">
-      <span class="cat">Home SOC</span>
-      <span class="title">Home SOC</span>
-      <span class="tag-soon">Coming soon</span>
-    </div>
+    <span class="count" id="caseCount" aria-live="polite">11 / 11</span>
   </div>
+
+  <div class="line-list top-border" id="caseList">
+    <a class="case-row" href="writeups/case-011-aws-persistence.html" data-type="challenge" data-q="letsdefend challenge cloud aws persestence: compromised iam user, ses abuse and admin backdoor">
+      <span class="n">011</span>
+      <span class="t">AWS PerSEStence: Compromised IAM User, SES Abuse and Admin Backdoor</span>
+      <span class="m"><span class="tag ld">LetsDefend</span><span class="tag">Challenge</span><span class="tag">Cloud</span></span>
+      <span class="go">↗</span>
+    </a>
+    <a class="case-row" href="writeups/case-010-fodhelper-uac-bypass.html" data-type="alert" data-q="letsdefend alert soc268 malware fodhelper uac bypass: from phishing link to rogue admin account">
+      <span class="n">010</span>
+      <span class="t">Fodhelper UAC Bypass: From Phishing Link to Rogue Admin Account</span>
+      <span class="m"><span class="tag ld">LetsDefend</span><span class="tag">Alert SOC268</span><span class="tag">Malware</span></span>
+      <span class="go">↗</span>
+    </a>
+    <a class="case-row" href="writeups/case-009-qakbot-phishing.html" data-type="alert" data-q="letsdefend alert soc214 malware qakbot phishing: macro execution and host reconnaissance">
+      <span class="n">009</span>
+      <span class="t">Qakbot Phishing: Macro Execution and Host Reconnaissance</span>
+      <span class="m"><span class="tag ld">LetsDefend</span><span class="tag">Alert SOC214</span><span class="tag">Malware</span></span>
+      <span class="go">↗</span>
+    </a>
+    <a class="case-row" href="writeups/case-008-orbit-breach.html" data-type="challenge" data-q="letsdefend challenge network forensics orbit breach: satellite ground station compromise">
+      <span class="n">008</span>
+      <span class="t">Orbit Breach: Satellite Ground Station Compromise</span>
+      <span class="m"><span class="tag ld">LetsDefend</span><span class="tag">Challenge</span><span class="tag">Network Forensics</span></span>
+      <span class="go">↗</span>
+    </a>
+    <a class="case-row" href="writeups/case-007-tabflow-extension.html" data-type="challenge" data-q="letsdefend challenge malware tabflow pro malicious extension">
+      <span class="n">007</span>
+      <span class="t">TabFlow Pro Malicious Extension</span>
+      <span class="m"><span class="tag ld">LetsDefend</span><span class="tag">Challenge</span><span class="tag">Malware</span></span>
+      <span class="go">↗</span>
+    </a>
+    <a class="case-row" href="writeups/case-006-windows-memory-forensics.html" data-type="challenge" data-q="letsdefend challenge memory forensics windows memory forensics">
+      <span class="n">006</span>
+      <span class="t">Windows Memory Forensics</span>
+      <span class="m"><span class="tag ld">LetsDefend</span><span class="tag">Challenge</span><span class="tag">Memory Forensics</span></span>
+      <span class="go">↗</span>
+    </a>
+    <a class="case-row" href="writeups/case-005-tomcat-rce.html" data-type="alert" data-q="letsdefend alert soc334 web security apache tomcat serialized payload rce">
+      <span class="n">005</span>
+      <span class="t">Apache Tomcat Serialized Payload RCE</span>
+      <span class="m"><span class="tag ld">LetsDefend</span><span class="tag">Alert SOC334</span><span class="tag">Web Security</span></span>
+      <span class="go">↗</span>
+    </a>
+    <a class="case-row" href="writeups/case-004-usb-forensics.html" data-type="challenge" data-q="letsdefend challenge digital forensics usb forensics">
+      <span class="n">004</span>
+      <span class="t">USB Forensics</span>
+      <span class="m"><span class="tag ld">LetsDefend</span><span class="tag">Challenge</span><span class="tag">Digital Forensics</span></span>
+      <span class="go">↗</span>
+    </a>
+    <a class="case-row" href="writeups/case-003-golden-ticket.html" data-type="challenge" data-q="letsdefend challenge active directory golden ticket">
+      <span class="n">003</span>
+      <span class="t">Golden Ticket</span>
+      <span class="m"><span class="tag ld">LetsDefend</span><span class="tag">Challenge</span><span class="tag">Active Directory</span></span>
+      <span class="go">↗</span>
+    </a>
+    <a class="case-row" href="writeups/case-002-threat-hunting.html" data-type="" data-q="letsdefend  threat hunting masqueraded executable intrusion">
+      <span class="n">002</span>
+      <span class="t">Masqueraded Executable Intrusion</span>
+      <span class="m"><span class="tag ld">LetsDefend</span><span class="tag">Threat Hunting</span></span>
+      <span class="go">↗</span>
+    </a>
+    <a class="case-row" href="writeups/case-001-win-forensics.html" data-type="challenge" data-q="letsdefend challenge digital forensics windows endpoint compromise forensics">
+      <span class="n">001</span>
+      <span class="t">Windows Endpoint Compromise Forensics</span>
+      <span class="m"><span class="tag ld">LetsDefend</span><span class="tag">Challenge</span><span class="tag">Digital Forensics</span></span>
+      <span class="go">↗</span>
+    </a>
+  </div>
+  <p class="no-results" id="noResults">No investigation matches that search.</p>
+  <!-- Next year, add as new rows on top of the list (set the next case number):
+       Linux Memory Forensics, Sharpsist Windows Persistence Toolkit, Home SOC -->
 
   <div class="github-cta">
     <p>Want to see more investigations?</p>
@@ -497,7 +547,7 @@
 </section>
 
 <section id="contact" class="reveal">
-  <div class="label" style="justify-content:center;">04 // contact</div>
+  <div class="label" style="justify-content:center;">contact</div>
   <div class="contact-center">
     <h2 class="section-title">Let's talk.</h2>
     <p>
@@ -588,6 +638,33 @@
       });
     }, {threshold:0.12});
     revealEls.forEach(el=>observer.observe(el));
+  })();
+
+  // Case list: search + type filter
+  (function(){
+    var rows=[].slice.call(document.querySelectorAll('.case-row'));
+    var input=document.getElementById('caseSearch');
+    var count=document.getElementById('caseCount');
+    var none=document.getElementById('noResults');
+    var btns=[].slice.call(document.querySelectorAll('.chip-btn'));
+    var type='';
+    function apply(){
+      var q=input.value.trim().toLowerCase(), n=0;
+      rows.forEach(function(r){
+        var ok=(!type||r.dataset.type===type)&&(!q||r.dataset.q.indexOf(q)>-1);
+        r.hidden=!ok; if(ok) n++;
+      });
+      count.textContent=n+' / '+rows.length;
+      none.classList.toggle('show',n===0);
+    }
+    input.addEventListener('input',apply);
+    btns.forEach(function(b){
+      b.addEventListener('click',function(){
+        type=b.dataset.f;
+        btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+        apply();
+      });
+    });
   })();
 </script>
 
