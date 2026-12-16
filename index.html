@@ -203,6 +203,24 @@
 
   .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
 
+
+  /* ATT&CK COVERAGE */
+  .cov-intro{font-size:13px; color:var(--muted-2); max-width:680px; margin:-20px 0 34px;}
+  .tac-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:34px 28px;}
+  .tac h3{font-size:11px; font-weight:400; text-transform:uppercase; letter-spacing:.14em; color:var(--blue-bright); padding-bottom:10px; border-bottom:1px solid var(--border); margin-bottom:10px;}
+  .tq{
+    display:grid; grid-template-columns:50px 1fr auto; gap:8px; align-items:baseline; width:100%; text-align:left;
+    font:inherit; background:transparent; color:var(--muted-2); border:0; border-left:2px solid var(--border);
+    padding:6px 8px; margin-bottom:3px; cursor:pointer; transition:background .2s, border-color .2s, color .2s;
+  }
+  .tq:hover{background:rgba(59,130,246,.08); border-color:var(--blue); color:var(--text);}
+  .tq .tid{font-size:11px; color:var(--blue-bright);}
+  .tq .tn{font-size:12px;}
+  .tq .tc{font-size:11px; color:var(--muted);}
+  .tq[data-n="2"]{border-left-color:rgba(59,130,246,.5);}
+  .tq[data-n="3"]{border-left-color:rgba(59,130,246,.75); color:var(--text);}
+  .tq[data-n="4"], .tq[data-n="5"], .tq[data-n="6"]{border-left-color:var(--blue-bright); color:var(--text); background:rgba(59,130,246,.06);}
+
   /* CASE LIST */
   .case-tools{display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-bottom:22px;}
   .search-wrap{flex:1; min-width:220px; display:flex; align-items:center; gap:10px; border:1px solid var(--border); background:var(--panel); padding:0 14px;}
@@ -336,6 +354,7 @@
     <a href="#focus">./focus</a>
     <a href="#certs">./certs</a>
     <a href="#case-studies">./case-studies</a>
+    <a href="#coverage">./coverage</a>
     <a href="#contact">./contact</a>
   </div>
 </nav>
@@ -467,67 +486,67 @@
   </div>
 
   <div class="line-list top-border" id="caseList">
-    <a class="case-row" href="writeups/case-011-aws-persistence.html" data-type="challenge" data-q="letsdefend challenge cloud aws persestence: compromised iam user, ses abuse and admin backdoor">
+    <a class="case-row" href="writeups/case-011-aws-persistence.html" data-type="challenge" data-q="letsdefend challenge cloud aws persestence: compromised iam user, ses abuse and admin backdoor t1078 valid accounts t1087 account discovery t1098 account manipulation t1136 create account t1531 account access removal t1562 impair defenses">
       <span class="n">011</span>
       <span class="t">AWS PerSEStence: Compromised IAM User, SES Abuse and Admin Backdoor</span>
       <span class="m"><span class="tag ld">LetsDefend</span><span class="tag">Challenge</span><span class="tag">Cloud</span></span>
       <span class="go">↗</span>
     </a>
-    <a class="case-row" href="writeups/case-010-fodhelper-uac-bypass.html" data-type="alert" data-q="letsdefend alert soc268 malware fodhelper uac bypass: from phishing link to rogue admin account">
+    <a class="case-row" href="writeups/case-010-fodhelper-uac-bypass.html" data-type="alert" data-q="letsdefend alert soc268 malware fodhelper uac bypass: from phishing link to rogue admin account t1059 command and scripting interpreter t1112 modify registry t1136 create account t1204 user execution t1548 abuse elevation control mechanism t1566 phishing">
       <span class="n">010</span>
       <span class="t">Fodhelper UAC Bypass: From Phishing Link to Rogue Admin Account</span>
       <span class="m"><span class="tag ld">LetsDefend</span><span class="tag">Alert SOC268</span><span class="tag">Malware</span></span>
       <span class="go">↗</span>
     </a>
-    <a class="case-row" href="writeups/case-009-qakbot-phishing.html" data-type="alert" data-q="letsdefend alert soc214 malware qakbot phishing: macro execution and host reconnaissance">
+    <a class="case-row" href="writeups/case-009-qakbot-phishing.html" data-type="alert" data-q="letsdefend alert soc214 malware qakbot phishing: macro execution and host reconnaissance t1016 system network configuration discovery t1033 system owner/user discovery t1059 command and scripting interpreter t1105 ingress tool transfer t1204 user execution t1218 system binary proxy execution t1566 phishing">
       <span class="n">009</span>
       <span class="t">Qakbot Phishing: Macro Execution and Host Reconnaissance</span>
       <span class="m"><span class="tag ld">LetsDefend</span><span class="tag">Alert SOC214</span><span class="tag">Malware</span></span>
       <span class="go">↗</span>
     </a>
-    <a class="case-row" href="writeups/case-008-orbit-breach.html" data-type="challenge" data-q="letsdefend challenge network forensics orbit breach: satellite ground station compromise">
+    <a class="case-row" href="writeups/case-008-orbit-breach.html" data-type="challenge" data-q="letsdefend challenge network forensics orbit breach: satellite ground station compromise t1021 remote services t1041 exfiltration over c2 channel t1070 indicator removal t1071 application layer protocol t1078 valid accounts t1133 external remote services t1562 impair defenses">
       <span class="n">008</span>
       <span class="t">Orbit Breach: Satellite Ground Station Compromise</span>
       <span class="m"><span class="tag ld">LetsDefend</span><span class="tag">Challenge</span><span class="tag">Network Forensics</span></span>
       <span class="go">↗</span>
     </a>
-    <a class="case-row" href="writeups/case-007-tabflow-extension.html" data-type="challenge" data-q="letsdefend challenge malware tabflow pro malicious extension">
+    <a class="case-row" href="writeups/case-007-tabflow-extension.html" data-type="challenge" data-q="letsdefend challenge malware tabflow pro malicious extension t1041 exfiltration over c2 channel t1059 command and scripting interpreter t1176 browser extensions t1200 hardware additions t1204 user execution t1539 steal web session cookie t1547 boot or logon autostart execution">
       <span class="n">007</span>
       <span class="t">TabFlow Pro Malicious Extension</span>
       <span class="m"><span class="tag ld">LetsDefend</span><span class="tag">Challenge</span><span class="tag">Malware</span></span>
       <span class="go">↗</span>
     </a>
-    <a class="case-row" href="writeups/case-006-windows-memory-forensics.html" data-type="challenge" data-q="letsdefend challenge memory forensics windows memory forensics">
+    <a class="case-row" href="writeups/case-006-windows-memory-forensics.html" data-type="challenge" data-q="letsdefend challenge memory forensics windows memory forensics t1105 ingress tool transfer t1112 modify registry t1204 user execution t1486 data encrypted for impact t1552 unsecured credentials">
       <span class="n">006</span>
       <span class="t">Windows Memory Forensics</span>
       <span class="m"><span class="tag ld">LetsDefend</span><span class="tag">Challenge</span><span class="tag">Memory Forensics</span></span>
       <span class="go">↗</span>
     </a>
-    <a class="case-row" href="writeups/case-005-tomcat-rce.html" data-type="alert" data-q="letsdefend alert soc334 web security apache tomcat serialized payload rce">
+    <a class="case-row" href="writeups/case-005-tomcat-rce.html" data-type="alert" data-q="letsdefend alert soc334 web security apache tomcat serialized payload rce t1033 system owner/user discovery t1057 process discovery t1059 command and scripting interpreter t1087 account discovery t1190 exploit public-facing application t1505 server software component">
       <span class="n">005</span>
       <span class="t">Apache Tomcat Serialized Payload RCE</span>
       <span class="m"><span class="tag ld">LetsDefend</span><span class="tag">Alert SOC334</span><span class="tag">Web Security</span></span>
       <span class="go">↗</span>
     </a>
-    <a class="case-row" href="writeups/case-004-usb-forensics.html" data-type="challenge" data-q="letsdefend challenge digital forensics usb forensics">
+    <a class="case-row" href="writeups/case-004-usb-forensics.html" data-type="challenge" data-q="letsdefend challenge digital forensics usb forensics t1005 data from local system t1025 data from removable media t1052 exfiltration over physical medium">
       <span class="n">004</span>
       <span class="t">USB Forensics</span>
       <span class="m"><span class="tag ld">LetsDefend</span><span class="tag">Challenge</span><span class="tag">Digital Forensics</span></span>
       <span class="go">↗</span>
     </a>
-    <a class="case-row" href="writeups/case-003-golden-ticket.html" data-type="challenge" data-q="letsdefend challenge active directory golden ticket">
+    <a class="case-row" href="writeups/case-003-golden-ticket.html" data-type="challenge" data-q="letsdefend challenge active directory golden ticket t1021 remote services t1078 valid accounts t1558 steal or forge kerberos tickets">
       <span class="n">003</span>
       <span class="t">Golden Ticket</span>
       <span class="m"><span class="tag ld">LetsDefend</span><span class="tag">Challenge</span><span class="tag">Active Directory</span></span>
       <span class="go">↗</span>
     </a>
-    <a class="case-row" href="writeups/case-002-threat-hunting.html" data-type="" data-q="letsdefend  threat hunting masqueraded executable intrusion">
+    <a class="case-row" href="writeups/case-002-threat-hunting.html" data-type="" data-q="letsdefend  threat hunting masqueraded executable intrusion t1033 system owner/user discovery t1036 masquerading t1057 process discovery t1059 command and scripting interpreter t1105 ingress tool transfer t1136 create account t1204 user execution">
       <span class="n">002</span>
       <span class="t">Masqueraded Executable Intrusion</span>
       <span class="m"><span class="tag ld">LetsDefend</span><span class="tag">Threat Hunting</span></span>
       <span class="go">↗</span>
     </a>
-    <a class="case-row" href="writeups/case-001-win-forensics.html" data-type="challenge" data-q="letsdefend challenge digital forensics windows endpoint compromise forensics">
+    <a class="case-row" href="writeups/case-001-win-forensics.html" data-type="challenge" data-q="letsdefend challenge digital forensics windows endpoint compromise forensics t1021 remote services t1059 command and scripting interpreter t1070 indicator removal t1087 account discovery t1546 event triggered execution t1566 phishing">
       <span class="n">001</span>
       <span class="t">Windows Endpoint Compromise Forensics</span>
       <span class="m"><span class="tag ld">LetsDefend</span><span class="tag">Challenge</span><span class="tag">Digital Forensics</span></span>
@@ -543,6 +562,26 @@
     <a href="https://github.com/securityz0" target="_blank" rel="noopener">
       View my complete investigation repository on GitHub ↗
     </a>
+  </div>
+</section>
+
+<section id="coverage" class="reveal">
+  <div class="label">attack coverage</div>
+  <h2 class="section-title">Techniques observed.</h2>
+  <p class="cov-intro">35 MITRE ATT&amp;CK techniques tagged across the 11 write-ups, grouped by primary tactic. The number is how many cases observed it. Click one to filter the case list.</p>
+  <div class="tac-grid">
+    <div class="tac"><h3>Initial Access</h3><button class="tq" type="button" data-t="t1078" data-n="3" title="Valid Accounts: cases 003, 008, 011"><span class="tid">T1078</span><span class="tn">Valid Accounts</span><span class="tc">3</span></button><button class="tq" type="button" data-t="t1566" data-n="3" title="Phishing: cases 001, 009, 010"><span class="tid">T1566</span><span class="tn">Phishing</span><span class="tc">3</span></button><button class="tq" type="button" data-t="t1133" data-n="1" title="External Remote Services: cases 008"><span class="tid">T1133</span><span class="tn">External Remote Services</span><span class="tc">1</span></button><button class="tq" type="button" data-t="t1190" data-n="1" title="Exploit Public-Facing Application: cases 005"><span class="tid">T1190</span><span class="tn">Exploit Public-Facing Application</span><span class="tc">1</span></button><button class="tq" type="button" data-t="t1200" data-n="1" title="Hardware Additions: cases 007"><span class="tid">T1200</span><span class="tn">Hardware Additions</span><span class="tc">1</span></button></div>
+    <div class="tac"><h3>Execution</h3><button class="tq" type="button" data-t="t1059" data-n="6" title="Command and Scripting Interpreter: cases 001, 002, 005, 007, 009, 010"><span class="tid">T1059</span><span class="tn">Command and Scripting Interpreter</span><span class="tc">6</span></button><button class="tq" type="button" data-t="t1204" data-n="5" title="User Execution: cases 002, 006, 007, 009, 010"><span class="tid">T1204</span><span class="tn">User Execution</span><span class="tc">5</span></button></div>
+    <div class="tac"><h3>Persistence</h3><button class="tq" type="button" data-t="t1136" data-n="3" title="Create Account: cases 002, 010, 011"><span class="tid">T1136</span><span class="tn">Create Account</span><span class="tc">3</span></button><button class="tq" type="button" data-t="t1098" data-n="1" title="Account Manipulation: cases 011"><span class="tid">T1098</span><span class="tn">Account Manipulation</span><span class="tc">1</span></button><button class="tq" type="button" data-t="t1176" data-n="1" title="Browser Extensions: cases 007"><span class="tid">T1176</span><span class="tn">Browser Extensions</span><span class="tc">1</span></button><button class="tq" type="button" data-t="t1505" data-n="1" title="Server Software Component: cases 005"><span class="tid">T1505</span><span class="tn">Server Software Component</span><span class="tc">1</span></button><button class="tq" type="button" data-t="t1546" data-n="1" title="Event Triggered Execution: cases 001"><span class="tid">T1546</span><span class="tn">Event Triggered Execution</span><span class="tc">1</span></button><button class="tq" type="button" data-t="t1547" data-n="1" title="Boot or Logon Autostart Execution: cases 007"><span class="tid">T1547</span><span class="tn">Boot or Logon Autostart Execution</span><span class="tc">1</span></button></div>
+    <div class="tac"><h3>Privilege Escalation</h3><button class="tq" type="button" data-t="t1548" data-n="1" title="Abuse Elevation Control Mechanism: cases 010"><span class="tid">T1548</span><span class="tn">Abuse Elevation Control Mechanism</span><span class="tc">1</span></button></div>
+    <div class="tac"><h3>Defense Evasion</h3><button class="tq" type="button" data-t="t1070" data-n="2" title="Indicator Removal: cases 001, 008"><span class="tid">T1070</span><span class="tn">Indicator Removal</span><span class="tc">2</span></button><button class="tq" type="button" data-t="t1112" data-n="2" title="Modify Registry: cases 006, 010"><span class="tid">T1112</span><span class="tn">Modify Registry</span><span class="tc">2</span></button><button class="tq" type="button" data-t="t1562" data-n="2" title="Impair Defenses: cases 008, 011"><span class="tid">T1562</span><span class="tn">Impair Defenses</span><span class="tc">2</span></button><button class="tq" type="button" data-t="t1036" data-n="1" title="Masquerading: cases 002"><span class="tid">T1036</span><span class="tn">Masquerading</span><span class="tc">1</span></button><button class="tq" type="button" data-t="t1218" data-n="1" title="System Binary Proxy Execution: cases 009"><span class="tid">T1218</span><span class="tn">System Binary Proxy Execution</span><span class="tc">1</span></button></div>
+    <div class="tac"><h3>Credential Access</h3><button class="tq" type="button" data-t="t1539" data-n="1" title="Steal Web Session Cookie: cases 007"><span class="tid">T1539</span><span class="tn">Steal Web Session Cookie</span><span class="tc">1</span></button><button class="tq" type="button" data-t="t1552" data-n="1" title="Unsecured Credentials: cases 006"><span class="tid">T1552</span><span class="tn">Unsecured Credentials</span><span class="tc">1</span></button><button class="tq" type="button" data-t="t1558" data-n="1" title="Steal or Forge Kerberos Tickets: cases 003"><span class="tid">T1558</span><span class="tn">Steal or Forge Kerberos Tickets</span><span class="tc">1</span></button></div>
+    <div class="tac"><h3>Discovery</h3><button class="tq" type="button" data-t="t1033" data-n="3" title="System Owner/User Discovery: cases 002, 005, 009"><span class="tid">T1033</span><span class="tn">System Owner/User Discovery</span><span class="tc">3</span></button><button class="tq" type="button" data-t="t1087" data-n="3" title="Account Discovery: cases 001, 005, 011"><span class="tid">T1087</span><span class="tn">Account Discovery</span><span class="tc">3</span></button><button class="tq" type="button" data-t="t1057" data-n="2" title="Process Discovery: cases 002, 005"><span class="tid">T1057</span><span class="tn">Process Discovery</span><span class="tc">2</span></button><button class="tq" type="button" data-t="t1016" data-n="1" title="System Network Configuration Discovery: cases 009"><span class="tid">T1016</span><span class="tn">System Network Configuration Discovery</span><span class="tc">1</span></button></div>
+    <div class="tac"><h3>Lateral Movement</h3><button class="tq" type="button" data-t="t1021" data-n="3" title="Remote Services: cases 001, 003, 008"><span class="tid">T1021</span><span class="tn">Remote Services</span><span class="tc">3</span></button></div>
+    <div class="tac"><h3>Collection</h3><button class="tq" type="button" data-t="t1005" data-n="1" title="Data from Local System: cases 004"><span class="tid">T1005</span><span class="tn">Data from Local System</span><span class="tc">1</span></button><button class="tq" type="button" data-t="t1025" data-n="1" title="Data from Removable Media: cases 004"><span class="tid">T1025</span><span class="tn">Data from Removable Media</span><span class="tc">1</span></button></div>
+    <div class="tac"><h3>Command and Control</h3><button class="tq" type="button" data-t="t1105" data-n="3" title="Ingress Tool Transfer: cases 002, 006, 009"><span class="tid">T1105</span><span class="tn">Ingress Tool Transfer</span><span class="tc">3</span></button><button class="tq" type="button" data-t="t1071" data-n="1" title="Application Layer Protocol: cases 008"><span class="tid">T1071</span><span class="tn">Application Layer Protocol</span><span class="tc">1</span></button></div>
+    <div class="tac"><h3>Exfiltration</h3><button class="tq" type="button" data-t="t1041" data-n="2" title="Exfiltration Over C2 Channel: cases 007, 008"><span class="tid">T1041</span><span class="tn">Exfiltration Over C2 Channel</span><span class="tc">2</span></button><button class="tq" type="button" data-t="t1052" data-n="1" title="Exfiltration Over Physical Medium: cases 004"><span class="tid">T1052</span><span class="tn">Exfiltration Over Physical Medium</span><span class="tc">1</span></button></div>
+    <div class="tac"><h3>Impact</h3><button class="tq" type="button" data-t="t1486" data-n="1" title="Data Encrypted for Impact: cases 006"><span class="tid">T1486</span><span class="tn">Data Encrypted for Impact</span><span class="tc">1</span></button><button class="tq" type="button" data-t="t1531" data-n="1" title="Account Access Removal: cases 011"><span class="tid">T1531</span><span class="tn">Account Access Removal</span><span class="tc">1</span></button></div>
   </div>
 </section>
 
@@ -663,6 +702,18 @@
         type=b.dataset.f;
         btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
         apply();
+      });
+    });
+  })();
+
+  // Coverage chips filter the case list
+  (function(){
+    var input=document.getElementById('caseSearch');
+    document.querySelectorAll('.tq').forEach(function(b){
+      b.addEventListener('click',function(){
+        input.value=b.dataset.t;
+        input.dispatchEvent(new Event('input'));
+        document.getElementById('caseSearch').scrollIntoView({behavior:'smooth',block:'center'});
       });
     });
   })();
