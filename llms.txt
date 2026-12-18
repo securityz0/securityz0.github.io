@@ -1,0 +1,31 @@
+# Alisson (securityz0)
+
+> Blue Team and DFIR portfolio. Each case is a written investigation of a LetsDefend alert or challenge, with the evidence collected, a timeline, findings and the attack chain mapped to MITRE ATT&CK.
+
+The author is a Blue Team analyst candidate focused on digital forensics, incident response, threat hunting and security operations. Every case page lists its evidence and ATT&CK techniques. Cases are numbered, with higher numbers being newer. The home page also has a technique map showing which ATT&CK techniques each case observed.
+
+## Investigations
+
+- [AWS PerSEStence: Compromised IAM User, SES Abuse and Admin Backdoor (Case 011)](https://securityz0.com/writeups/case-011-aws-persistence.html): LetsDefend AWS PerSEStence challenge write-up. CloudTrail analysis of a compromised IAM user: SES recon and enablement, a backdoor admin user, access key deletion and attempts to blind logging. [LetsDefend · Challenge · Cloud]
+- [Fodhelper UAC Bypass: From Phishing Link to Rogue Admin Account (Case 010)](https://securityz0.com/writeups/case-010-fodhelper-uac-bypass.html): LetsDefend SOC268 alert write-up. Malware case study: tracing a phishing link to a UAC bypass through fodhelper.exe and the local administrator account it created, with Sysmon, registry and binary evidence. [LetsDefend · Alert SOC268 · Malware]
+- [Qakbot Phishing: Macro Execution and Host Reconnaissance (Case 009)](https://securityz0.com/writeups/case-009-qakbot-phishing.html): LetsDefend SOC214 alert write-up. Malware case study: tracing a Qakbot-style phishing chain from a 7z attachment through a macro-enabled workbook, a malicious shortcut and a reconnaissance batch script. [LetsDefend · Alert SOC214 · Malware]
+- [Orbit Breach: Satellite Ground Station Compromise (Case 008)](https://securityz0.com/writeups/case-008-orbit-breach.html): LetsDefend Orbit Breach challenge write-up. Network forensics case study: reconstructing a VPN-to-satellite-command intrusion chain from a single PCAP capture, including a parallel decoy session. [LetsDefend · Challenge · Network Forensics]
+- [TabFlow Pro Malicious Extension (Case 007)](https://securityz0.com/writeups/case-007-tabflow-extension.html): LetsDefend TabFlow Pro challenge write-up. Malware case study: reconstructing a USB-delivered malicious Chrome extension used for credential and cookie theft, from physical access to C2 exfiltration. [LetsDefend · Challenge · Malware]
+- [Windows Memory Forensics (Case 006)](https://securityz0.com/writeups/case-006-windows-memory-forensics.html): LetsDefend Windows Memory Dump challenge write-up. Memory forensics case study: identifying a ransomware delivery chain and system modifications through Volatility analysis of a Windows memory dump. [LetsDefend · Challenge · Memory Forensics]
+- [Apache Tomcat Serialized Payload RCE (Case 005)](https://securityz0.com/writeups/case-005-tomcat-rce.html): LetsDefend SOC334 alert write-up. Web security case study: investigating a JSP web shell deployed via Apache Tomcat RCE (CVE-2024-50379) and subsequent host enumeration. [LetsDefend · Alert SOC334 · Web Security]
+- [USB Forensics (Case 004)](https://securityz0.com/writeups/case-004-usb-forensics.html): LetsDefend USB Forensics challenge write-up. Digital forensics case study: tracing USB device activity and PII file access using registry, shellbag, and jump list artifacts. [LetsDefend · Challenge · Digital Forensics]
+- [Golden Ticket (Case 003)](https://securityz0.com/writeups/case-003-golden-ticket.html): LetsDefend Golden Ticket challenge write-up. Active Directory case study: reconstructing an AS-REP roasting to Golden Ticket attack chain via Kerberos event log analysis. [LetsDefend · Challenge · Active Directory]
+- [Masqueraded Executable Intrusion (Case 002)](https://securityz0.com/writeups/case-002-threat-hunting.html): LetsDefend write-up. Threat hunting case study: tracing a masqueraded executable through host enumeration, persistence, and post-exploitation using Sysmon telemetry. [LetsDefend · Threat Hunting]
+- [Windows Endpoint Compromise Forensics (Case 001)](https://securityz0.com/writeups/case-001-win-forensics.html): LetsDefend Windows Forensics challenge write-up. DFIR case study: manual triage image analysis reconstructing a phishing-to-RDP intrusion chain. [LetsDefend · Challenge · Digital Forensics]
+
+## Site
+
+- [Home](https://securityz0.com/): Portfolio overview, case list with search and filters, and the ATT&CK technique map
+- [Sitemap](https://securityz0.com/sitemap.xml): All pages
+- [RSS feed](https://securityz0.com/feed.xml): Case write-ups, newest first
+
+## Profiles
+
+- [GitHub](https://github.com/securityz0)
+- [LinkedIn](https://www.linkedin.com/in/alisson-port0/)
+- [LetsDefend](https://app.letsdefend.io/user/securityx0)
