@@ -165,12 +165,12 @@
 
   <div class="exec-summary">
     <span class="k">Executive Summary</span>
-    CloudTrail logs show the IAM user Bob being used from 185.209.221.97 to check Amazon SES
-    (GetAccountSendingEnabled, GetSendQuota) and turn account sending on. Bob was then used to create a new
-    IAM user, ses_catxzy, which was added to a new group, AdminsDDefault, with the AdministratorAccess policy.
-    Bob&rsquo;s access key was deleted at 07:22:03Z, and the iamadmin user, from the same IP, stopped CloudTrail
-    logging at 07:23:08Z. The likely aim was to send mail from the company&rsquo;s SES account while keeping
-    admin access through the new user; this is an assessment, not something the logs state.
+    An attacker took over an AWS user account, Bob, and used it to set up a hidden administrator account for
+    themselves and to turn on email sending from the company&rsquo;s Amazon SES service. They then locked
+    Bob&rsquo;s owner out and switched off CloudTrail logging to hide what they did. The likely goal was sending
+    spam or phishing from a trusted company sender while keeping a way back in. The account should be treated
+    as compromised: remove the hidden admin user, reset Bob&rsquo;s access, turn logging back on and review what
+    SES sent.
   </div>
 
   <div class="toc">
