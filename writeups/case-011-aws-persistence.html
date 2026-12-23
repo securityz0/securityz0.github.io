@@ -165,9 +165,12 @@
 
   <div class="exec-summary">
     <span class="k">Executive Summary</span>
-    CloudTrail logs show the IAM user Bob being used from 185.209.221.97 to check Amazon SES, turn account
-    sending on, and create a new IAM user. The same IP also appears on the iamadmin user, which enumerated
-    keys, login profiles, groups and CloudTrail trails. Bob&rsquo;s access key was then deleted. The activity also includes an administrator group, a StopLogging call and the backdoor user ses_catxzy.
+    CloudTrail logs show the IAM user Bob being used from 185.209.221.97 to check Amazon SES
+    (GetAccountSendingEnabled, GetSendQuota) and turn account sending on. Bob was then used to create a new
+    IAM user, ses_catxzy, which was added to a new group, AdminsDDefault, with the AdministratorAccess policy.
+    Bob&rsquo;s access key was deleted at 07:22:03Z, and the iamadmin user, from the same IP, stopped CloudTrail
+    logging at 07:23:08Z. The likely aim was to send mail from the company&rsquo;s SES account while keeping
+    admin access through the new user; this is an assessment, not something the logs state.
   </div>
 
   <div class="toc">
@@ -186,13 +189,15 @@
 
   <h2 id="scenario">Scenario</h2>
   <p>
-    A LetsDefend challenge supplied CloudTrail logs for AWS account 670756667180, stored in the
-    acmecorplogs S3 bucket. The task was to work out who was compromised, what the attacker did, when,
-    where and why, and what to do about it.
+    A LetsDefend challenge supplied only CloudTrail logs for AWS account 670756667180, stored in the
+    acmecorplogs S3 bucket, with no alert or ticket to start from. The lab asked for the name of the new
+    identity and the new group, the policy added to the group, how the new user was added to it, and how the
+    attacker stopped the compromised user from regaining programmatic access.
   </p>
   <p>
-    All activity of interest falls on 2023-04-04 between about 07:13 and 07:23 UTC, in us-east-1, across
-    IAM, SES and CloudTrail.
+    The goal here was wider: work out who was compromised, what the attacker did, when, where and why, and
+    what to do about it. All activity of interest falls on 2023-04-04 between about 07:13 and 07:23 UTC, in
+    us-east-1, across IAM, SES and CloudTrail.
   </p>
 
   <h2 id="evidence">Evidence Collected</h2>
